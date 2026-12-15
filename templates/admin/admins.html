@@ -1,0 +1,32 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, champ_mdp %}
+{% block title %}Administrateurs{% endblock %}
+{% block titre %}Administrateurs{% endblock %}
+
+{% block content %}
+<div class="grille-admin large">
+  <div class="table-boite">
+    <table class="tableau">
+      <thead><tr><th>Nom</th><th>Email</th><th>Depuis le</th></tr></thead>
+      <tbody>
+        {% for a in admins %}
+        <tr>
+          <td class="principal" data-label="Nom"><span class="nom"><span class="avatar">{{ initiales(a.nom) }}</span>{{ a.nom }}</span></td>
+          <td data-label="Email">{{ a.email }}</td>
+          <td data-label="Depuis le">{{ a.created_at.strftime('%d/%m/%Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <form class="carte" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h2 style="margin-bottom: 16px">Ajouter un administrateur</h2>
+    <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" required></div>
+    <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+    {{ champ_mdp('mot_de_passe', 'Mot de passe', autocomplete='new-password', minlength=8, aide='8 caractères minimum.') }}
+    <button class="btn btn-principal btn-large" type="submit">{{ icon('plus', 18) }} Ajouter</button>
+  </form>
+</div>
+{% endblock %}

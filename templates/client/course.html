@@ -1,0 +1,102 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, avatar %}
+{% block title %}Course en cours{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="course-layout">
+
+  <div class="carte-map">
+    <div id="map" class="map" aria-label="Carte du trajet"></div>
+    <div class="map-chips">
+      <span class="chip"><span class="point"></span>Suivi en direct</span>
+      <span class="chip" id="chip-maj">{{ icon('users', 14) }} Partagé · {{ contacts|length }}</span>
+    </div>
+    <div class="map-chips map-chips-bas"><span class="chip cache" id="chip-eta"></span></div>
+  </div>
+
+  <div class="pile">
+    {% if c.statut == 'alerte' %}
+    <div class="flash flash-erreur">{{ icon('alert', 18) }}<span>Alerte envoyée. L'équipe de sécurité et vos proches sont prévenus.</span></div>
+    {% endif %}
+
+    <section class="carte">
+      <p class="faible">Course en cours depuis {{ c.heure_depart|heure }}</p>
+      <h1 style="font-size: 26px; margin: 4px 0 16px">{{ c.destination_prevue or 'Destination libre' }}</h1>
+
+      <div class="element" style="background: var(--surface-2)">
+        {{ avatar(v.chauffeur_nom, v.chauffeur_photo) }}
+        <span class="grow">
+          <strong>{{ v.chauffeur_nom }} · ★ {{ v.note_moyenne }}</strong>
+          <small>{{ v.marque }} {{ v.modele }} {{ v.couleur|lower }} · {{ v.plaque }}</small>
+        </span>
+      </div>
+
+      <div class="code-confirmation" style="margin-top: 14px">
+        <div><span class="label">Code de confirmation</span><br><small class="faible">Le chauffeur doit vous le dire</small></div>
+        <strong>{{ c.code_confirmation }}</strong>
+      </div>
+    </section>
+
+    <button class="btn-sos" id="btn-sos" type="button" aria-label="SOS : maintenir appuyé 3 secondes">
+      <span class="remplissage"></span>
+      <span>{{ icon('alert', 24) }}</span><span id="sos-texte">SOS · maintenir 3 s</span>
+    </button>
+
+    <div class="grille grille-2">
+      <button class="btn btn-secondaire" type="button" id="btn-partager">{{ icon('share', 18) }} Partager le trajet</button>
+      <a class="btn btn-principal" href="{{ url_for('client.scanner', mode='arrivee', course=c.id) }}">{{ icon('scan', 18) }} Scanner l'arrivée</a>
+    </div>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Vos proches suivent la course</h2></div>
+      {% if contacts %}
+      <ul class="liste">
+        {% for ct in contacts %}
+        <li class="element">
+          <span class="avatar">{{ initiales(ct.nom) }}</span>
+          <span class="grow"><strong>{{ ct.nom }}</strong><small>{{ ct.telephone }}</small></span>
+          <a class="btn btn-secondaire btn-petit" href="https://wa.me/243{{ ct.telephone[-9:] }}?text={{ ('Je suis en course avec KendeSafe. Suis mon trajet en direct : ' ~ lien)|urlencode }}" target="_blank" rel="noopener">{{ icon('message', 16) }} Envoyer</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="doux">Aucun contact de confiance. <a href="{{ url_for('client.contacts') }}">En ajouter</a></p>
+      {% endif %}
+      <p class="faible" style="margin-top: 12px">Lien de suivi : <a href="{{ lien }}" target="_blank" rel="noopener">{{ lien }}</a></p>
+    </section>
+  </div>
+</div>
+
+<!-- Fenêtre "Tout va bien ?" (déviation ou arrêt prolongé) -->
+<div class="modal cache" id="modal-alerte" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+  <div class="modal-boite">
+    <span class="pastille danger">{{ icon('alert', 34) }}</span>
+    <h2 id="modal-titre">Tout va bien ?</h2>
+    <p class="doux" id="modal-texte">Le véhicule s'est écarté du trajet prévu.</p>
+    <div class="compte-rebours" id="compte-rebours">0:30</div>
+    <button class="btn btn-principal btn-large" type="button" id="btn-ok">Oui, tout va bien</button>
+    <button class="btn btn-danger btn-large" type="button" id="btn-alerter">Non, alerter mes proches</button>
+    <p class="faible" style="margin-top: 12px">Sans réponse, l'alerte part automatiquement.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script>
+  KendeSafe.pageCourse({
+    courseId: {{ c.id }},
+    positions: {{ coords(positions)|tojson }},
+    destination: {{ [c.dest_lat|float, c.dest_lng|float]|tojson if c.dest_lat else 'null' }},
+    lienSuivi: {{ lien|tojson }},
+    intervalle: {{ config.POSITION_INTERVAL_S }},
+    arretMin: {{ config.ARRET_MAX_MIN }},
+    deviationM: {{ config.DEVIATION_METRES }},
+    reponseS: {{ config.REPONSE_ALERTE_S }},
+    partager: {{ 'true' if request.args.get('partager') else 'false' }}
+  });
+</script>
+{% endblock %}

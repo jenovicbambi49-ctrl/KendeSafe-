@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070E19">
+  <meta name="description" content="KendeSafe : vérifiez votre chauffeur, tracez votre course, alertez vos proches.">
+  <title>Tableau de bord · KendeSafe</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Icônes Flaticon (UIcons, style "regular rounded") : <i class="fi fi-rr-eye"></i> -->
+  <link rel="stylesheet" href="../vendor/uicons/regular/rounded.css">
+  <link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+
+</head>
+<body class="">
+  
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu administration">
+  <a class="brand" href="index.html"><span class="brand-logo"><img src="../img/logo.png" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+
+  <a class="menu-lien actif" href="index.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg><span>Tableau de bord</span>
+</a>
+  <a class="menu-lien " href="alertes.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg><span>Alertes</span><span class="compteur">1</span>
+</a>
+  <a class="menu-lien " href="courses.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM6 15V9a3 3 0 013-3h1M18 9v6a3 3 0 01-3 3h-1"/></svg><span>Courses</span>
+</a>
+
+  <p class="menu-titre">Transport</p>
+  <a class="menu-lien " href="chauffeurs.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Chauffeurs</span><span class="compteur">1</span>
+</a>
+  <a class="menu-lien " href="vehicules.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5h-2.5M5.5 18H3v-5M3 13h18M7.5 18a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM19.5 18a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM7.5 18h9"/></svg><span>Véhicules &amp; QR</span>
+</a>
+  <a class="menu-lien " href="entreprises.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 011-1h9a1 1 0 011 1v16M15 9h4a1 1 0 011 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg><span>Entreprises</span>
+</a>
+
+  <p class="menu-titre">Clients</p>
+  <a class="menu-lien " href="clients.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg><span>Clients</span>
+</a>
+  <a class="menu-lien " href="evaluations.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>Évaluations</span>
+</a>
+  <a class="menu-lien " href="objets.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span>Objets perdus</span>
+</a>
+
+  <p class="menu-titre">Système</p>
+  <a class="menu-lien " href="administrateurs.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg><span>Administrateurs</span>
+</a>
+  <a class="menu-lien " href="parametres.html">
+  <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Mes paramètres</span>
+</a>
+  <a class="menu-lien" href="../index.html"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Déconnexion</span></a>
+</aside>
+<div class="admin-fond cache" id="admin-fond"></div>
+
+<div class="admin-main">
+  <header class="admin-top">
+    <button class="btn btn-secondaire btn-icone btn-menu" type="button" id="btn-menu" aria-label="Ouvrir le menu" aria-controls="admin-sidebar"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="titre grow">Tableau de bord</span>
+    <a class="admin-moi" href="parametres.html" title="Mes paramètres"><span class="cache-mobile">Administrateur</span><img class="avatar " src="../uploads/demo_0.jpg" alt="Photo de Administrateur">
+</a>
+  </header>
+  <main class="admin-content">
+    
+  
+
+    
+<div class="kpis">
+  <a class="kpi kpi-alerte" href="alertes.html">
+    <span class="pastille danger"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg></span><strong id="kpi-alertes">1</strong><span>alertes à traiter</span></a>
+  <a class="kpi" href="courses.html">
+    <span class="pastille"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></span><strong id="kpi-en-cours">1</strong><span>courses en cours</span></a>
+  <a class="kpi" href="courses.html">
+    <span class="pastille"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM6 15V9a3 3 0 013-3h1M18 9v6a3 3 0 01-3 3h-1"/></svg></span><strong>1</strong><span>courses aujourd'hui</span></a>
+  <a class="kpi" href="chauffeurs.html">
+    <span class="pastille"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5"/></svg></span><strong>4</strong><span>chauffeurs vérifiés</span></a>
+  <a class="kpi" href="chauffeurs.html">
+    <span class="pastille warn"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"/></svg></span><strong>1</strong><span>à vérifier</span></a>
+  <a class="kpi" href="clients.html">
+    <span class="pastille"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg></span><strong>3</strong><span>clients</span></a>
+</div>
+
+<div class="grille-admin large">
+  <div class="pile">
+    <section class="carte">
+      <div class="carte-titre">
+        <h2>Courses en direct</h2>
+        <span class="faible" id="live-maj">actualisé toutes les 10 s</span>
+      </div>
+      <div class="carte-live" id="carte-live"></div>
+    </section>
+
+    <section class="carte">
+      <div class="carte-titre">
+        <h2>Courses sur 14 jours</h2>
+        <span class="faible">15 au total · note moyenne 4.4/5</span>
+      </div>
+      <div class="graphique" role="img" aria-label="Nombre de courses par jour sur les 14 derniers jours">
+        
+        <div class="barre ">
+          <span class="barre-valeur"></span>
+          <span class="barre-remplie" style="height: 0.0%"></span>
+          <span class="barre-jour">24/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">2</span>
+          <span class="barre-remplie" style="height: 50.0%"></span>
+          <span class="barre-jour">25/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">1</span>
+          <span class="barre-remplie" style="height: 25.0%"></span>
+          <span class="barre-jour">26/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">2</span>
+          <span class="barre-remplie" style="height: 50.0%"></span>
+          <span class="barre-jour">27/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur"></span>
+          <span class="barre-remplie" style="height: 0.0%"></span>
+          <span class="barre-jour">28/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">2</span>
+          <span class="barre-remplie" style="height: 50.0%"></span>
+          <span class="barre-jour">29/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur"></span>
+          <span class="barre-remplie" style="height: 0.0%"></span>
+          <span class="barre-jour">30/11</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">1</span>
+          <span class="barre-remplie" style="height: 25.0%"></span>
+          <span class="barre-jour">1/12</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur"></span>
+          <span class="barre-remplie" style="height: 0.0%"></span>
+          <span class="barre-jour">2/12</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">1</span>
+          <span class="barre-remplie" style="height: 25.0%"></span>
+          <span class="barre-jour">3/12</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur"></span>
+          <span class="barre-remplie" style="height: 0.0%"></span>
+          <span class="barre-jour">4/12</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">1</span>
+          <span class="barre-remplie" style="height: 25.0%"></span>
+          <span class="barre-jour">5/12</span>
+        </div>
+        
+        <div class="barre ">
+          <span class="barre-valeur">4</span>
+          <span class="barre-remplie" style="height: 100.0%"></span>
+          <span class="barre-jour">6/12</span>
+        </div>
+        
+        <div class="barre aujourdhui">
+          <span class="barre-valeur">1</span>
+          <span class="barre-remplie" style="height: 25.0%"></span>
+          <span class="barre-jour">7/12</span>
+        </div>
+        
+      </div>
+    </section>
+  </div>
+
+  <div class="pile">
+    <section>
+      <div class="carte-titre"><h2>Dernières alertes</h2><a href="alertes.html">Tout voir</a></div>
+      <div class="pile" style="gap: 10px">
+        
+        <div class="alerte-carte nouvelle">
+          <span class="pastille danger"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg></span>
+          <div class="grow">
+            <h3>SOS <span class="badge badge-danger">Nouvelle</span></h3>
+            <p>Patrick Kalala · Aujourd&#39;hui · 15:30</p>
+          </div>
+        </div>
+        
+        <div class="alerte-carte ">
+          <span class="pastille "><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg></span>
+          <div class="grow">
+            <h3>Arrêt prolongé <span class="badge badge-ok">Traitée</span></h3>
+            <p>Patrick Kalala · Aujourd&#39;hui · 15:30</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    
+    <section class="carte carte-attente">
+      <div class="carte-titre"><h2>Chauffeurs à valider</h2><a href="chauffeurs.html">Tout voir</a></div>
+      <ul class="liste">
+        
+        <li>
+          <a class="element" href="chauffeur.html" style="background: var(--surface-2)">
+            <img class="avatar " src="../uploads/demo_14.jpg" alt="Photo de Daniel Mbuyi">
+
+            <span class="grow"><strong>Daniel Mbuyi</strong><small>Honda Fit · 7890 IJ 01 · inscrit Aujourd&#39;hui</small></span>
+            <span class="badge badge-warn">À valider</span>
+          </a>
+        </li>
+        
+      </ul>
+    </section>
+    
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Meilleurs chauffeurs</h2></div>
+      <ul class="liste">
+        
+        <li class="element" style="background: var(--surface-2)">
+          <img class="avatar " src="../uploads/demo_10.jpg" alt="Photo de Jean-Paul Mukendi">
+
+          <span class="grow"><strong>Jean-Paul Mukendi</strong><small>4 courses</small></span>
+          <span class="badge badge-ok">★ 5.0</span>
+        </li>
+        
+        <li class="element" style="background: var(--surface-2)">
+          <img class="avatar " src="../uploads/demo_13.jpg" alt="Photo de Christian Ngoy">
+
+          <span class="grow"><strong>Christian Ngoy</strong><small>5 courses</small></span>
+          <span class="badge badge-ok">★ 4.8</span>
+        </li>
+        
+        <li class="element" style="background: var(--surface-2)">
+          <img class="avatar " src="../uploads/demo_12.jpg" alt="Photo de Patient Lumbu">
+
+          <span class="grow"><strong>Patient Lumbu</strong><small>5 courses</small></span>
+          <span class="badge badge-ok">★ 4.0</span>
+        </li>
+        
+        <li class="element" style="background: var(--surface-2)">
+          <img class="avatar " src="../uploads/demo_11.jpg" alt="Photo de Merveille Kabongo">
+
+          <span class="grow"><strong>Merveille Kabongo</strong><small>1 courses</small></span>
+          <span class="badge badge-ok">★ 0.0</span>
+        </li>
+        
+      </ul>
+    </section>
+
+    
+    <a class="alerte-carte" href="objets.html">
+      <span class="pastille warn"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span>
+      <div class="grow"><h3>1 objet perdu en attente</h3><p>Mettre en relation client et chauffeur</p></div>
+    </a>
+    
+  </div>
+</div>
+
+  </main>
+</div>
+
+
+  <script>
+    window.KS = { csrf: "bb656202595aefe5d0245ce04f9aaec6" };
+  </script>
+  <script src="index.js"></script>
+
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>KendeDemo.carteLive("carte-live");</script>
+
+
+</body>
+</html>

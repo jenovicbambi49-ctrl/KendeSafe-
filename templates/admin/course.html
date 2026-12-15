@@ -1,0 +1,70 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, avatar, etoiles %}
+{% block title %}Course #{{ c.id }}{% endblock %}
+{% block titre %}Course #{{ c.id }}{% endblock %}
+{% block head_admin %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+
+{% block content %}
+<a class="lien-retour" href="{{ url_for('admin.courses') }}">{{ icon('arrow-left', 18) }} Toutes les courses</a>
+
+<div class="grille-admin large">
+  <div class="pile">
+    <div class="carte-live"><div id="map" class="map" style="height: 100%"></div></div>
+    <section class="carte">
+      <div class="carte-titre"><h2>Chronologie</h2>{{ c.statut|statut|safe }}</div>
+      <dl class="infos">
+        <div><dt>Départ (1er scan)</dt><dd>{{ c.heure_depart|dateheure }} · {{ c.depart_adresse or (c.depart_lat ~ ', ' ~ c.depart_lng) }}</dd></div>
+        <div><dt>Destination prévue</dt><dd>{{ c.destination_prevue or '—' }}</dd></div>
+        <div><dt>Arrivée (2e scan)</dt><dd>{{ c.heure_arrivee|dateheure }}</dd></div>
+        <div><dt>Durée · distance</dt><dd>{{ c|duree }} · {{ c.distance_km or 0 }} km</dd></div>
+        <div><dt>Points GPS enregistrés</dt><dd>{{ positions|length }}</dd></div>
+        <div><dt>Code de confirmation</dt><dd>{{ c.code_confirmation }}</dd></div>
+        <div><dt>Lien de suivi</dt><dd><a href="{{ url_for('suivi_public', token=c.token_suivi) }}" target="_blank" rel="noopener">Ouvrir</a></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="pile">
+    <section class="carte">
+      <div class="carte-titre"><h2>Client</h2></div>
+      <div class="element" style="background: var(--surface-2)">
+        <span class="avatar">{{ initiales(c.client_nom) }}</span>
+        <span class="grow"><strong>{{ c.client_nom }}</strong><small><a href="tel:{{ c.client_tel }}">{{ c.client_tel }}</a></small></span>
+      </div>
+    </section>
+    <section class="carte">
+      <div class="carte-titre"><h2>Chauffeur et véhicule</h2></div>
+      <div class="element" style="background: var(--surface-2)">
+        {{ avatar(v.chauffeur_nom or '?', v.chauffeur_photo) }}
+        <span class="grow"><strong>{{ v.chauffeur_nom }}</strong><small>{{ v.entreprise_nom or 'Indépendant' }} · <a href="tel:{{ v.chauffeur_tel }}">{{ v.chauffeur_tel }}</a></small></span>
+      </div>
+      <p class="faible" style="margin-top: 10px">{{ v.marque }} {{ v.modele }} {{ v.couleur|lower }} · <strong>{{ v.plaque }}</strong></p>
+    </section>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Alertes de la course</h2></div>
+      {% for a in alertes %}
+      <div class="element" style="margin-bottom: 8px">
+        <span class="pastille danger">{{ icon('alert', 18) }}</span>
+        <span class="grow"><strong>{{ a.type|type_alerte }}</strong><small>{{ a.created_at|heure }}{% if a.message %} · {{ a.message }}{% endif %}</small></span>
+        {{ a.statut_traitement|statut|safe }}
+      </div>
+      {% else %}<p class="doux">Aucune alerte pendant cette course.</p>{% endfor %}
+    </section>
+
+    {% if ev %}
+    <section class="carte">
+      <div class="carte-titre"><h2>Évaluation du client</h2>{{ etoiles(ev.note) }}</div>
+      {% if ev.tags %}<p class="doux">{{ ev.tags.replace(',', ' · ') }}</p>{% endif %}
+      {% if ev.commentaire %}<p style="margin-top: 8px">« {{ ev.commentaire }} »</p>{% endif %}
+      {% if ev.motif_signalement %}<p style="margin-top: 8px"><span class="badge badge-danger">Signalement</span> {{ ev.motif_signalement }}</p>{% endif %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_admin %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script>KendeSafe.carteTrajet("map", {{ coords(positions)|tojson }}, {{ [c.dest_lat|float, c.dest_lng|float]|tojson if c.dest_lat else 'null' }});</script>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, avatar %}
+{% block title %}Suivi de {{ course.client_nom.split()[0] }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+
+{% block body %}
+<div class="suivi">
+  <header class="page-titre">
+    <a class="brand" href="/"><span class="brand-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+    <span id="suivi-statut">{{ course.statut|statut|safe }}</span>
+  </header>
+
+  <div class="course-layout">
+    <div class="carte-map">
+      <div id="map" class="map"></div>
+      <div class="map-chips"><span class="chip"><span class="point"></span><span id="suivi-maj">Mise à jour…</span></span></div>
+    </div>
+
+    <div class="pile">
+      <section class="carte">
+        <p class="surtitre">Suivi en direct</p>
+        <h1 style="margin: 6px 0 8px">{{ course.client_nom.split()[0] }} {{ 'est bien arrivé(e)' if course.statut == 'arrivee' else ('est descendu(e) à mi-chemin' if course.statut == 'mi_chemin' else 'est en course') }}</h1>
+        <p class="doux">Départ à {{ course.heure_depart|heure }} · {{ course.depart_adresse or 'position GPS' }}<br>
+          Destination : {{ course.destination_prevue or 'non précisée' }}</p>
+      </section>
+
+      <div class="flash flash-erreur cache" id="suivi-alerte">{{ icon('alert', 18) }}<span id="suivi-alerte-texte">Alerte</span></div>
+
+      <section class="carte">
+        <div class="element" style="border: none; padding: 0; background: none">
+          {{ avatar(v.chauffeur_nom, v.chauffeur_photo) }}
+          <span class="grow"><strong>{{ v.chauffeur_nom }}</strong><small>Chauffeur vérifié · {{ v.entreprise_nom or 'Indépendant' }}</small></span>
+        </div>
+        <div class="plaque-bloc" style="margin-top: 16px">
+          <div class="plein"><small>Plaque</small><span class="plaque">{{ v.plaque }}</span></div>
+          <div><small>Véhicule</small><strong>{{ v.marque }} {{ v.modele }}</strong></div>
+          <div><small>Couleur</small><strong>{{ v.couleur }}</strong></div>
+        </div>
+      </section>
+      <p class="faible">En cas de danger immédiat, appelez la police. Gardez ce lien : il contient le trajet complet.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script>KendeSafe.pageSuivi("{{ url_for('api.suivi', token=course.token_suivi) }}", {{ [course.dest_lat|float, course.dest_lng|float]|tojson if course.dest_lat else 'null' }});</script>
+{% endblock %}

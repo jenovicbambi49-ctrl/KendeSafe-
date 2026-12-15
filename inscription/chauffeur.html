@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070E19">
+  <meta name="description" content="KendeSafe : vérifiez votre chauffeur, tracez votre course, alertez vos proches.">
+  <title>Inscription chauffeur · KendeSafe</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Icônes Flaticon (UIcons, style "regular rounded") : <i class="fi fi-rr-eye"></i> -->
+  <link rel="stylesheet" href="../vendor/uicons/regular/rounded.css">
+  <link rel="stylesheet" href="index.css">
+  
+</head>
+<body class="">
+  
+<div class="auth">
+  <aside class="auth-visuel visuel-chauffeur">
+    
+      <span class="surtitre">Devenir chauffeur partenaire</span>
+      <h2>Inscrivez-vous, nous vérifions, vous roulez.</h2>
+      <ol class="etapes etapes-visuel">
+        <li>Remplissez votre profil, votre permis et votre véhicule.</li>
+        <li>L'équipe KendeSafe vérifie votre dossier.</li>
+        <li>Dès la validation, votre QR code signé est prêt à coller dans le véhicule.</li>
+      </ol>
+    
+  </aside>
+
+  <div class="auth-form auth-form-large">
+    <a class="brand" href="../index.html"><span class="brand-logo"><img src="../img/logo.png" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+
+    
+    
+
+<nav class="onglets-role" aria-label="Type de compte">
+  <a class="" href="index.html"
+     ><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg> Je suis client</a>
+  <a class="actif" href="chauffeur.html"
+     aria-current="page"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5h-2.5M5.5 18H3v-5M3 13h18M7.5 18a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM19.5 18a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM7.5 18h9"/></svg> Je suis chauffeur</a>
+</nav>
+
+    <h1>Inscription chauffeur</h1>
+    <p>Votre compte sera actif après validation par l&#39;administration.</p>
+
+    
+  
+
+
+    <form action="../chauffeur/attente.html" method="get" >
+
+      <div class="champ champ-photo">
+  <div class="photo-profil">
+    <span class="photo-rond" id="photo-apercu">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    </span>
+    <label class="photo-bouton" for="photo" title="Ajouter une photo">
+      <svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1zM12 17a4 4 0 100-8 4 4 0 000 8z"/></svg><span class="sr-only">Ajouter une photo</span>
+    </label>
+  </div>
+  <p class="photo-legende">
+    <strong>Votre photo</strong> <span class="obligatoire">obligatoire</span><br>
+    <small>Visage bien visible, de face, sans lunettes de soleil.</small>
+  </p>
+  <input class="photo-input" id="photo" name="photo" type="file" accept="image/*">
+</div>
+
+      <div class="form-ligne">
+        <div class="champ"><label for="nom">Nom complet</label>
+          <input id="nom" name="nom" autocomplete="name" value="" minlength="3"></div>
+        <div class="champ"><label for="telephone">Téléphone</label>
+          <input id="telephone" name="telephone" type="tel" placeholder="08X XXX XXXX" autocomplete="tel" value=""></div>
+      </div>
+
+      
+      <div class="form-ligne">
+        <div class="champ"><label for="numero_permis">N° de permis de conduire</label>
+          <input id="numero_permis" name="numero_permis" value=""></div>
+        <div class="champ"><label for="entreprise_id">Entreprise de transport</label>
+          <select id="entreprise_id" name="entreprise_id">
+            <option value="">Je suis indépendant</option>
+            <option value="1" >Kin Express Taxi</option><option value="2" >Mobilité Plus</option><option value="3" >Taxis Indépendants</option>
+          </select></div>
+      </div>
+
+      <h2 class="form-section"><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5h-2.5M5.5 18H3v-5M3 13h18M7.5 18a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM19.5 18a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM7.5 18h9"/></svg> Votre véhicule</h2>
+      <div class="form-ligne">
+        <div class="champ"><label for="plaque">Plaque</label>
+          <input id="plaque" name="plaque" placeholder="1234 AB 01" value=""></div>
+        <div class="champ"><label for="couleur">Couleur</label>
+          <input id="couleur" name="couleur" placeholder="Bleue" value=""></div>
+        <div class="champ"><label for="marque">Marque</label>
+          <input id="marque" name="marque" placeholder="Toyota" value=""></div>
+        <div class="champ"><label for="modele">Modèle</label>
+          <input id="modele" name="modele" placeholder="Ist" value=""></div>
+      </div>
+      
+
+      <div class="form-ligne">
+        <div class="champ">
+  <label for="mot_de_passe">Mot de passe</label>
+  <div class="mdp-zone">
+    <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="new-password"
+           minlength="6">
+    <button type="button" class="voir-mdp" data-voir="mot_de_passe" aria-label="Afficher le mot de passe" title="Afficher le mot de passe">
+      <i class="fi fi-rr-eye" aria-hidden="true"></i>
+    </button>
+  </div>
+  <span class="aide">6 caractères minimum.</span>
+</div>
+        <div class="champ">
+  <label for="confirmation">Confirmer le mot de passe</label>
+  <div class="mdp-zone">
+    <input id="confirmation" name="confirmation" type="password" autocomplete="new-password"
+           minlength="6">
+    <button type="button" class="voir-mdp" data-voir="confirmation" aria-label="Afficher le mot de passe" title="Afficher le mot de passe">
+      <i class="fi fi-rr-eye" aria-hidden="true"></i>
+    </button>
+  </div>
+  
+</div>
+      </div>
+
+      <button class="btn btn-principal btn-large btn-grand" type="submit">
+        Envoyer mon inscription
+      </button>
+    </form>
+
+    <p class="auth-bas">Déjà inscrit ? <a href="../connexion/chauffeur.html">Se connecter</a></p>
+  </div>
+</div>
+
+
+  <script>
+    window.KS = { csrf: "5d81e40f510593811c8c8c2302da8cb1" };
+  </script>
+  <script src="index.js"></script>
+  
+</body>
+</html>

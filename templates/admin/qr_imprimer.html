@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR {{ v.plaque }} · KendeSafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('css_espace', espace='admin') }}">
+</head>
+<body>
+  <div class="impression">
+    <div class="etiquette-qr">
+      <span class="brand-name">Kende<b>Safe</b></span>
+      <p>Scannez avant de rouler</p>
+      <img src="{{ url_for('admin.vehicule_qr_png', vid=v.id) }}" alt="QR code">
+      <span class="plaque">{{ v.plaque }}</span>
+      <p style="margin-top: 10px">{{ v.marque }} {{ v.modele }} · {{ v.couleur }}<br>Chauffeur : {{ v.chauffeur_nom or '—' }}</p>
+      <p class="code" style="margin-top: 10px">Code : {{ code }}</p>
+    </div>
+    <button class="btn btn-principal pas-imprimer" onclick="window.print()">Imprimer</button>
+  </div>
+</body>
+</html>

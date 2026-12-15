@@ -1,0 +1,58 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, avatar, champ_mdp, champ_photo %}
+{% set onglet = 'profil' %}
+{% block title %}Paramètres{% endblock %}
+
+{% block content %}
+<div class="page-titre">
+  <div><h1>Paramètres</h1><p class="doux">{{ ch.entreprise_nom or 'Chauffeur indépendant' }}</p></div>
+  {{ ch.statut_verification|statut|safe }}
+</div>
+
+<div class="grille grille-2">
+  <div class="pile">
+    <section class="carte fiche">
+      {{ avatar(ch.nom, ch.photo, 'avatar-xl') }}
+      <h1>{{ ch.nom }}</h1>
+      <p class="doux">★ {{ ch.note_moyenne }} · {{ ch.nb_courses }} courses</p>
+    </section>
+    <div class="verifier-liste">
+      <strong>Bon à savoir</strong>
+      Si vous changez votre <b>photo</b>, votre <b>permis</b> ou votre <b>véhicule</b>, votre dossier repart en vérification :
+      l'administration doit le revalider avant que votre QR code fonctionne à nouveau.
+    </div>
+    <a class="btn btn-secondaire btn-large" href="{{ url_for('client.deconnexion') }}">{{ icon('logout', 18) }} Se déconnecter</a>
+  </div>
+
+  <form class="carte" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h2 class="form-section">{{ icon('user', 20) }} Mes coordonnées</h2>
+    {{ champ_photo('Ma photo', ch.photo) }}
+    <div class="form-ligne">
+      <div class="champ"><label for="nom">Nom complet</label><input id="nom" name="nom" value="{{ ch.nom }}" required></div>
+      <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" value="{{ ch.telephone }}" required></div>
+    </div>
+    <div class="champ"><label for="numero_permis">N° de permis</label><input id="numero_permis" name="numero_permis" value="{{ ch.numero_permis or '' }}"></div>
+
+    {% if v %}
+    <h2 class="form-section">{{ icon('car', 20) }} Mon véhicule</h2>
+    <div class="form-ligne">
+      <div class="champ"><label for="plaque">Plaque</label><input id="plaque" name="plaque" value="{{ v.plaque }}"></div>
+      <div class="champ"><label for="couleur">Couleur</label><input id="couleur" name="couleur" value="{{ v.couleur }}"></div>
+      <div class="champ"><label for="marque">Marque</label><input id="marque" name="marque" value="{{ v.marque }}"></div>
+      <div class="champ"><label for="modele">Modèle</label><input id="modele" name="modele" value="{{ v.modele }}"></div>
+    </div>
+    {% endif %}
+
+    <h2 class="form-section">{{ icon('lock', 20) }} Mot de passe</h2>
+    <p class="aide">Laissez vide pour garder le mot de passe actuel.</p>
+    {{ champ_mdp('actuel', 'Mot de passe actuel', required=False, minlength=0) }}
+    <div class="form-ligne">
+      {{ champ_mdp('nouveau', 'Nouveau mot de passe', autocomplete='new-password', required=False) }}
+      {{ champ_mdp('confirmation', 'Confirmer', autocomplete='new-password', required=False) }}
+    </div>
+
+    <button class="btn btn-principal btn-large" type="submit">{{ icon('check', 18) }} Enregistrer</button>
+  </form>
+</div>
+{% endblock %}

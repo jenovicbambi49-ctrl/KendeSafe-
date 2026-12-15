@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, flashes, champ_mdp, champ_photo %}
+{% block title %}Inscription {{ 'chauffeur' if role == 'chauffeur' else 'client' }}{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <aside class="auth-visuel {{ 'visuel-chauffeur' if role == 'chauffeur' }}">
+    {% if role == 'chauffeur' %}
+      <span class="surtitre">Devenir chauffeur partenaire</span>
+      <h2>Inscrivez-vous, nous vérifions, vous roulez.</h2>
+      <ol class="etapes etapes-visuel">
+        <li>Remplissez votre profil, votre permis et votre véhicule.</li>
+        <li>L'équipe KendeSafe vérifie votre dossier.</li>
+        <li>Dès la validation, votre QR code signé est prêt à coller dans le véhicule.</li>
+      </ol>
+    {% else %}
+      <span class="surtitre">Espace client</span>
+      <h2>Deux minutes, et vos trajets sont protégés.</h2>
+      <p>Votre photo permet au chauffeur de savoir qui il transporte : la sécurité marche dans les deux sens.</p>
+    {% endif %}
+  </aside>
+
+  <div class="auth-form auth-form-large">
+    <a class="brand" href="/"><span class="brand-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+
+    {% set page = 'client.inscription' %}
+    {% include "auth/_onglets.html" %}
+
+    <h1>{{ 'Inscription chauffeur' if role == 'chauffeur' else 'Créer un compte' }}</h1>
+    <p>{{ 'Votre compte sera actif après validation par l\'administration.' if role == 'chauffeur' else 'Gratuit, sans engagement.' }}</p>
+
+    {{ flashes() }}
+
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="role" value="{{ role }}">
+
+      {{ champ_photo('Votre photo') }}
+
+      <div class="form-ligne">
+        <div class="champ"><label for="nom">Nom complet</label>
+          <input id="nom" name="nom" autocomplete="name" value="{{ f.get('nom', '') }}" required minlength="3"></div>
+        <div class="champ"><label for="telephone">Téléphone</label>
+          <input id="telephone" name="telephone" type="tel" placeholder="08X XXX XXXX" autocomplete="tel" value="{{ f.get('telephone', '') }}" required></div>
+      </div>
+
+      {% if role == 'chauffeur' %}
+      <div class="form-ligne">
+        <div class="champ"><label for="numero_permis">N° de permis de conduire</label>
+          <input id="numero_permis" name="numero_permis" value="{{ f.get('numero_permis', '') }}" required></div>
+        <div class="champ"><label for="entreprise_id">Entreprise de transport</label>
+          <select id="entreprise_id" name="entreprise_id">
+            <option value="">Je suis indépendant</option>
+            {% for e in entreprises %}<option value="{{ e.id }}" {{ 'selected' if f.get('entreprise_id') == e.id|string }}>{{ e.nom }}</option>{% endfor %}
+          </select></div>
+      </div>
+
+      <h2 class="form-section">{{ icon('car', 20) }} Votre véhicule</h2>
+      <div class="form-ligne">
+        <div class="champ"><label for="plaque">Plaque</label>
+          <input id="plaque" name="plaque" placeholder="1234 AB 01" value="{{ f.get('plaque', '') }}" required></div>
+        <div class="champ"><label for="couleur">Couleur</label>
+          <input id="couleur" name="couleur" placeholder="Bleue" value="{{ f.get('couleur', '') }}" required></div>
+        <div class="champ"><label for="marque">Marque</label>
+          <input id="marque" name="marque" placeholder="Toyota" value="{{ f.get('marque', '') }}" required></div>
+        <div class="champ"><label for="modele">Modèle</label>
+          <input id="modele" name="modele" placeholder="Ist" value="{{ f.get('modele', '') }}" required></div>
+      </div>
+      {% endif %}
+
+      <div class="form-ligne">
+        {{ champ_mdp('mot_de_passe', 'Mot de passe', autocomplete='new-password', aide='6 caractères minimum.') }}
+        {{ champ_mdp('confirmation', 'Confirmer le mot de passe', autocomplete='new-password') }}
+      </div>
+
+      <button class="btn btn-principal btn-large btn-grand" type="submit">
+        {{ 'Envoyer mon inscription' if role == 'chauffeur' else 'Créer mon compte' }}
+      </button>
+    </form>
+
+    <p class="auth-bas">Déjà inscrit ? <a href="{{ url_for('client.connexion', role=role) }}">Se connecter</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, etoiles %}
+{% block title %}Évaluations{% endblock %}
+{% block titre %}Évaluations et signalements{% endblock %}
+
+{% block content %}
+<nav class="filtres">
+  <a class="{{ 'actif' if not seulement }}" href="{{ url_for('admin.evaluations') }}">Toutes</a>
+  <a class="{{ 'actif' if seulement }}" href="{{ url_for('admin.evaluations', signalements=1) }}">Signalements uniquement</a>
+</nav>
+
+<div class="table-boite">
+  <table class="tableau">
+    <thead><tr><th>Course</th><th>Client</th><th>Chauffeur</th><th>Note</th><th>Points positifs</th><th>Signalement</th><th>Commentaire</th></tr></thead>
+    <tbody>
+      {% for e in evaluations %}
+      <tr class="{{ 'ligne-alerte' if e.motif_signalement }}">
+        <td class="principal" data-label="Course"><a href="{{ url_for('admin.course', course_id=e.course_id) }}">#{{ e.course_id }}</a> <small class="faible">{{ e.heure_depart|date }}</small></td>
+        <td data-label="Client">{{ e.client_nom }}</td>
+        <td data-label="Chauffeur">{{ e.chauffeur_nom }} · {{ e.plaque }}</td>
+        <td data-label="Note">{{ etoiles(e.note) }}</td>
+        <td data-label="Points positifs">{{ e.tags.replace(',', ' · ') if e.tags else '—' }}</td>
+        <td data-label="Signalement">{% if e.motif_signalement %}<span class="badge badge-danger">{{ e.motif_signalement }}</span>{% else %}—{% endif %}</td>
+        <td data-label="Commentaire">{{ e.commentaire or '—' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="vide">Aucune évaluation.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

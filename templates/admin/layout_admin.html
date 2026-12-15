@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, flashes, avatar %}
+{% block head %}
+{% block head_admin %}{% endblock %}
+{% endblock %}
+
+{% macro lien(endpoint, ico, texte, compteur=0) -%}
+<a class="menu-lien {{ 'actif' if request.endpoint.startswith(endpoint.rstrip('s')) }}" href="{{ url_for(endpoint) }}">
+  {{ icon(ico, 20) }}<span>{{ texte }}</span>{% if compteur %}<span class="compteur">{{ compteur }}</span>{% endif %}
+</a>
+{%- endmacro %}
+
+{% block body %}
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu administration">
+  <a class="brand" href="{{ url_for('admin.tableau') }}"><span class="brand-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+
+  {{ lien('admin.tableau', 'grid', 'Tableau de bord') }}
+  {{ lien('admin.alertes', 'alert', 'Alertes', alertes_nouvelles) }}
+  {{ lien('admin.courses', 'route', 'Courses') }}
+
+  <p class="menu-titre">Transport</p>
+  {{ lien('admin.chauffeurs', 'user', 'Chauffeurs', chauffeurs_attente) }}
+  {{ lien('admin.vehicules', 'car', 'Véhicules & QR') }}
+  {{ lien('admin.entreprises', 'building', 'Entreprises') }}
+
+  <p class="menu-titre">Clients</p>
+  {{ lien('admin.clients', 'users', 'Clients') }}
+  {{ lien('admin.evaluations', 'star', 'Évaluations') }}
+  {{ lien('admin.objets', 'package', 'Objets perdus') }}
+
+  <p class="menu-titre">Système</p>
+  {{ lien('admin.admins', 'lock', 'Administrateurs') }}
+  {{ lien('admin.parametres', 'settings', 'Mes paramètres') }}
+  <a class="menu-lien" href="{{ url_for('client.deconnexion') }}">{{ icon('logout', 20) }}<span>Déconnexion</span></a>
+</aside>
+<div class="admin-fond cache" id="admin-fond"></div>
+
+<div class="admin-main">
+  <header class="admin-top">
+    <button class="btn btn-secondaire btn-icone btn-menu" type="button" id="btn-menu" aria-label="Ouvrir le menu" aria-controls="admin-sidebar">{{ icon('menu') }}</button>
+    <span class="titre grow">{% block titre %}{% endblock %}</span>
+    <a class="admin-moi" href="{{ url_for('admin.parametres') }}" title="Mes paramètres"><span class="cache-mobile">{{ nom_utilisateur }}</span>{{ avatar(nom_utilisateur, photo_utilisateur) }}</a>
+  </header>
+  <main class="admin-content">
+    {{ flashes() }}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js', v=config.VERSION) }}"></script>
+{% block scripts_admin %}{% endblock %}
+{% endblock %}

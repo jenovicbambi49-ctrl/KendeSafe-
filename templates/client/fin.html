@@ -1,0 +1,64 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Course terminée{% endblock %}
+
+{% block content %}
+<div class="grille grille-2" style="max-width: 980px; margin: 0 auto">
+
+  <section class="carte" style="text-align: center">
+    <span class="succes-rond">{{ icon('check', 44) }}</span>
+    <h1>{{ 'Vous êtes arrivé' if c.statut == 'arrivee' else 'Course terminée à mi-chemin' }}</h1>
+    <p class="doux" style="margin: 8px 0 22px">
+      Scan d'arrivée validé{% if contacts %} · {{ contacts|map(attribute='nom')|join(' et ') }} {{ 'a été prévenu(e)' if contacts|length == 1 else 'ont été prévenus' }}{% endif %}
+    </p>
+    <dl class="infos" style="text-align: left">
+      <div><dt>Départ</dt><dd>{{ c.heure_depart|heure }} · {{ c.depart_adresse or 'GPS' }}</dd></div>
+      <div><dt>Arrivée</dt><dd>{{ c.heure_arrivee|heure }} · {{ c.destination_prevue or 'GPS' }}</dd></div>
+      <div><dt>Durée · distance</dt><dd>{{ c|duree }} · {{ c.distance_km or 0 }} km</dd></div>
+      <div><dt>Chauffeur</dt><dd>{{ v.chauffeur_nom }} · {{ v.plaque }}</dd></div>
+    </dl>
+  </section>
+
+  {% if deja %}
+  <section class="carte vide">{{ icon('star', 32) }}<p>Vous avez déjà noté cette course. Merci !</p>
+    <a class="btn btn-principal" href="{{ url_for('client.tableau') }}" style="margin-top: 16px">Terminer</a></section>
+  {% else %}
+  <form class="carte pile" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h2 style="text-align: center">Comment s'est passée la course ?</h2>
+
+    <div class="notation" role="radiogroup" aria-label="Note de 1 à 5">
+      {% for n in [5, 4, 3, 2, 1] %}
+      <input type="radio" id="note{{ n }}" name="note" value="{{ n }}" {{ 'checked' if n == 5 }}>
+      <label for="note{{ n }}" title="{{ n }} étoile{{ 's' if n > 1 }}">★</label>
+      {% endfor %}
+    </div>
+
+    <div class="tags">
+      {% for t in ['Conduite prudente', 'Ponctuel', 'Courtois', 'Véhicule propre'] %}
+      <label class="tag"><input type="checkbox" name="tags" value="{{ t }}"><span>{{ t }}</span></label>
+      {% endfor %}
+    </div>
+
+    <div class="champ">
+      <label for="motif">Un problème à signaler ?</label>
+      <select id="motif" name="motif">
+        <option value="">Aucun problème</option>
+        <option>Conduite dangereuse</option>
+        <option>Comportement inapproprié</option>
+        <option>Détour volontaire</option>
+        <option>Prix abusif</option>
+        <option>Véhicule différent de la fiche</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="commentaire">Commentaire (facultatif)</label>
+      <textarea id="commentaire" name="commentaire" maxlength="500"></textarea>
+    </div>
+
+    <button class="btn btn-principal btn-large btn-grand" type="submit">Envoyer et terminer</button>
+    <a class="btn btn-secondaire btn-large" href="{{ url_for('client.detail', course_id=c.id) }}">{{ icon('package', 18) }} J'ai oublié un objet</a>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Véhicule non reconnu{% endblock %}
+
+{% block content %}
+<div style="max-width: 560px; margin: 0 auto" class="pile">
+  <div class="danger-bloc">
+    <span class="pastille danger">{{ icon('alert', 34) }}</span>
+    <h1>Véhicule non reconnu</h1>
+    <p class="doux">
+      {% if qr_invalide %}Ce QR code n'a pas été émis par KendeSafe, ou il a été révoqué.
+      {% else %}La plaque <strong>{{ plaque }}</strong> n'est enregistrée chez aucun transporteur partenaire.{% endif %}
+      <br><strong style="color:#FFB49C">Par sécurité, ne montez pas.</strong>
+    </p>
+  </div>
+
+  <form class="carte form-signaler" method="post" action="{{ url_for('client.signaler_vehicule') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="lat"><input type="hidden" name="lng">
+    <div class="champ">
+      <label for="plaque">Plaque du véhicule</label>
+      <input id="plaque" name="plaque" value="{{ plaque }}" placeholder="Ex. : 1234 AB 01">
+    </div>
+    <div class="champ">
+      <label for="details">Ce qui s'est passé (facultatif)</label>
+      <textarea id="details" name="details" placeholder="Couleur, marque, comportement du chauffeur…"></textarea>
+    </div>
+    <button class="btn btn-danger btn-large" type="submit">{{ icon('flag', 18) }} Signaler ce véhicule</button>
+  </form>
+
+  <a class="btn btn-secondaire btn-large" href="{{ url_for('client.tableau') }}">Retour à l'accueil</a>
+</div>
+{% endblock %}
+
+{% block scripts %}<script>KendeSafe.remplirPosition();</script>{% endblock %}

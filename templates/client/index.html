@@ -1,0 +1,90 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% set onglet = 'accueil' %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="grille accueil-grille">
+
+  <div class="pile">
+    {% if active %}
+    <a class="bandeau-course {{ 'alerte' if active.statut == 'alerte' }}" href="{{ url_for('client.course', course_id=active.id) }}">
+      <span class="pulse"></span>
+      <span class="grow">Course en cours depuis {{ active.heure_depart|heure }}<br><small>{{ active.destination_prevue or 'Destination non précisée' }}</small></span>
+      {{ icon('arrow-right') }}
+    </a>
+    {% endif %}
+
+    <section class="hero-app">
+      <p class="surtitre">Mbote, {{ client.nom.split()[0] }}</p>
+      <h1>Vérifiez votre chauffeur avant de monter.</h1>
+
+      <form class="recherche-plaque" action="{{ url_for('client.verifier') }}" method="get">
+        <label for="plaque" class="sr-only">Numéro de plaque du véhicule</label>
+        <input id="plaque" name="plaque" placeholder="Plaque : 1234 AB 01" autocomplete="off" required>
+        <button class="btn btn-principal" type="submit">{{ icon('search') }}<span class="sr-only">Vérifier</span></button>
+      </form>
+
+      <a class="btn btn-blanc btn-large btn-grand" href="{{ url_for('client.scanner') }}">{{ icon('scan', 22) }} Scanner le QR du véhicule</a>
+    </section>
+
+    <div class="stats-mini">
+      <div class="stat"><strong>{{ stats.nb }}</strong><span>courses sécurisées</span></div>
+      <div class="stat"><strong>{{ '%.0f'|format(stats.km|float) }}</strong><span>km tracés</span></div>
+      <div class="stat"><strong>{{ contacts|length }}/{{ config.MAX_CONTACTS }}</strong><span>proches</span></div>
+    </div>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Comment ça marche</h2></div>
+      <ol class="etapes">
+        <li>Tapez la plaque ou scannez le QR collé dans le véhicule.</li>
+        <li>Comparez la photo, la plaque et la couleur avec ce que vous voyez.</li>
+        <li>Démarrez : vos proches suivent votre trajet en direct.</li>
+        <li>À l'arrivée, scannez une 2e fois pour clôturer la course.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="pile">
+    <section class="carte">
+      <div class="carte-titre">
+        <h2>Contacts de confiance</h2>
+        <a href="{{ url_for('client.contacts') }}">Gérer</a>
+      </div>
+      <div class="contacts-ligne">
+        {% for c in contacts %}
+        <div class="contact-bulle"><span class="avatar">{{ initiales(c.nom) }}</span>{{ c.nom }}</div>
+        {% endfor %}
+        {% if contacts|length < config.MAX_CONTACTS %}
+        <a class="contact-bulle ajouter" href="{{ url_for('client.contacts') }}"><span class="avatar">{{ icon('plus') }}</span>Ajouter</a>
+        {% endif %}
+      </div>
+    </section>
+
+    <section>
+      <div class="carte-titre">
+        <h2>Dernières courses</h2>
+        <a href="{{ url_for('client.historique') }}">Tout voir</a>
+      </div>
+      {% if courses %}
+      <ul class="liste">
+        {% for c in courses %}
+        <li>
+          <a class="element" href="{{ url_for('client.detail', course_id=c.id) }}">
+            <span class="pastille {{ 'warn' if c.statut == 'mi_chemin' }}">{{ icon('check' if c.statut == 'arrivee' else 'flag') }}</span>
+            <span class="grow">
+              <strong>{{ c.depart_adresse or 'Départ' }} → {{ c.destination_prevue or 'Destination' }}</strong>
+              <small>{{ c.heure_depart|date }} · {{ c.heure_depart|heure }} – {{ c.heure_arrivee|heure }} · {{ c.plaque }}</small>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="carte vide">{{ icon('route', 32) }}<p>Aucune course pour l'instant.<br>Scannez votre premier véhicule.</p></div>
+      {% endif %}
+    </section>
+  </div>
+
+</div>
+{% endblock %}

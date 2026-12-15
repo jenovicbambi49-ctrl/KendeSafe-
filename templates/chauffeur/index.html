@@ -1,0 +1,75 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, avatar %}
+{% set onglet = 'accueil' %}
+{% block title %}Espace chauffeur{% endblock %}
+
+{% block content %}
+<div class="page-titre">
+  <div>
+    <p class="surtitre">Espace chauffeur</p>
+    <h1>{{ ch.nom }}</h1>
+    <p class="doux">{{ ch.entreprise_nom or 'Indépendant' }}</p>
+  </div>
+  {% if ch.statut_verification == 'verifie' %}<span class="statut-service"><span class="pulse"></span> Vérifié</span>
+  {% else %}{{ ch.statut_verification|statut|safe }}{% endif %}
+</div>
+
+<div class="grille accueil-grille">
+  <div class="pile">
+    {% if active %}
+    <section class="carte" style="border-color: var(--menthe)">
+      <div class="carte-titre"><h2>Course en cours</h2>{{ active.statut|statut|safe }}</div>
+      <div class="element" style="background: var(--surface-2)">
+        <span class="avatar">{{ initiales(active.client_nom) }}</span>
+        <span class="grow"><strong>{{ active.client_nom }} · client vérifié</strong>
+          <small>Départ {{ active.heure_depart|heure }} · {{ active.depart_adresse or 'GPS' }}</small></span>
+      </div>
+      <div class="code-confirmation" style="margin-top: 14px">
+        <div><span class="label">Code à annoncer au client</span></div>
+        <strong>{{ active.code_confirmation }}</strong>
+      </div>
+      <p class="faible" style="margin-top: 10px">Destination : {{ active.destination_prevue or 'non précisée' }}</p>
+    </section>
+    {% endif %}
+
+    <div class="stats-mini">
+      <div class="stat"><strong>{{ jour }}</strong><span>courses aujourd'hui</span></div>
+      <div class="stat"><strong>{{ ch.note_moyenne }}</strong><span>note sécurité</span></div>
+      <div class="stat"><strong>{{ signalements }}</strong><span>signalement{{ 's' if signalements > 1 }}</span></div>
+    </div>
+
+    <form class="carte form-signaler" method="post" action="{{ url_for('chauffeur.signaler') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="course_id" value="{{ active.id if active else '' }}">
+      <input type="hidden" name="lat"><input type="hidden" name="lng">
+      <h2 style="margin-bottom: 14px">Un problème avec un client ?</h2>
+      <div class="champ">
+        <label for="motif">Motif</label>
+        <select id="motif" name="motif">
+          <option>Client agressif ou menaçant</option>
+          <option>Refus de payer</option>
+          <option>Dégradation du véhicule</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="champ"><label for="details">Détails</label><textarea id="details" name="details" maxlength="400"></textarea></div>
+      <button class="btn btn-contour-danger btn-large" type="submit">{{ icon('flag', 18) }} Signaler un problème avec le client</button>
+    </form>
+  </div>
+
+  <div class="pile">
+    {% if v %}
+    <section class="qr-carte">
+      <strong>QR code de votre véhicule</strong>
+      <img src="{{ url_for('chauffeur.mon_qr') }}" alt="QR code du véhicule {{ v.plaque }}">
+      <span class="plaque">{{ v.plaque }}</span>
+      <small>{{ v.marque }} {{ v.modele }} {{ v.couleur|lower }} · collez-le à l'intérieur du véhicule, visible du passager</small>
+    </section>
+    {% else %}
+    <section class="carte vide">{{ icon('car', 36) }}<p>Aucun véhicule associé.<br>Contactez KendeSafe pour recevoir votre QR.</p></section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script>KendeSafe.remplirPosition();</script>{% endblock %}

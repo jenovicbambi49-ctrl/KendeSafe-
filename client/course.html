@@ -1,0 +1,183 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070E19">
+  <meta name="description" content="KendeSafe : vérifiez votre chauffeur, tracez votre course, alertez vos proches.">
+  <title>Course en cours · KendeSafe</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Icônes Flaticon (UIcons, style "regular rounded") : <i class="fi fi-rr-eye"></i> -->
+  <link rel="stylesheet" href="../vendor/uicons/regular/rounded.css">
+  <link rel="stylesheet" href="index.css">
+  
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+
+</head>
+<body class="page-app">
+  
+<div class="app-shell">
+
+  <nav class="app-nav" aria-label="Navigation principale">
+    <a class="brand brand-nav" href="index.html">
+      <span class="brand-logo"><img src="../img/logo.png" alt="Logo KendeSafe"></span>
+      <span class="brand-name">Kende<b>Safe</b></span>
+    </a>
+
+    
+      
+      <a class="nav-link " href="index.html"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Accueil</span></a>
+      <a class="nav-link " href="historique.html"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM6 15V9a3 3 0 013-3h1M18 9v6a3 3 0 01-3 3h-1"/></svg><span>Courses</span></a>
+      <a class="nav-link nav-scan" href="scanner.html" aria-label="Scanner un véhicule"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg><span>Scanner</span></a>
+      <a class="nav-link " href="contacts.html"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg><span>Proches</span></a>
+      <a class="nav-link " href="parametres.html"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Paramètres</span></a>
+    
+
+    <a class="nav-link nav-logout" href="../index.html"><svg class="ico " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Déconnexion</span></a>
+  </nav>
+
+  <div class="app-main">
+    <header class="app-top">
+      
+      <a class="brand" href="../index.html">
+        <span class="brand-logo"><img src="../img/logo.png" alt="Logo KendeSafe"></span>
+        <span class="brand-name">Kende<b>Safe</b></span>
+      </a>
+      <a class="top-user" href="parametres.html">
+        <span class="cache-mobile">Patrick Kalala</span><img class="avatar avatar-sm" src="../uploads/demo_20.jpg" alt="Photo de Patrick Kalala">
+
+      </a>
+      
+    </header>
+
+    
+  
+
+
+    <main class="app-content">
+      
+<div class="course-layout">
+
+  <div class="carte-map">
+    <div id="map" class="map" aria-label="Carte du trajet"></div>
+    <div class="map-chips">
+      <span class="chip"><span class="point"></span>Suivi en direct</span>
+      <span class="chip" id="chip-maj"><svg class="ico " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg> Partagé · 2</span>
+    </div>
+    <div class="map-chips map-chips-bas"><span class="chip cache" id="chip-eta"></span></div>
+  </div>
+
+  <div class="pile">
+    
+
+    <section class="carte">
+      <p class="faible">Course en cours depuis 15:30</p>
+      <h1 style="font-size: 26px; margin: 4px 0 16px">Lemba, UNIKIN</h1>
+
+      <div class="element" style="background: var(--surface-2)">
+        <img class="avatar " src="../uploads/demo_10.jpg" alt="Photo de Jean-Paul Mukendi">
+
+        <span class="grow">
+          <strong>Jean-Paul Mukendi · ★ 5.0</strong>
+          <small>Toyota Ist bleue · 1234 AB 01</small>
+        </span>
+      </div>
+
+      <div class="code-confirmation" style="margin-top: 14px">
+        <div><span class="label">Code de confirmation</span><br><small class="faible">Le chauffeur doit vous le dire</small></div>
+        <strong>7789</strong>
+      </div>
+    </section>
+
+    <button class="btn-sos" id="btn-sos" type="button" aria-label="SOS : maintenir appuyé 3 secondes">
+      <span class="remplissage"></span>
+      <span><svg class="ico " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg></span><span id="sos-texte">SOS · maintenir 3 s</span>
+    </button>
+
+    <div class="grille grille-2">
+      <button class="btn btn-secondaire" type="button" id="btn-partager"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg> Partager le trajet</button>
+      <a class="btn btn-principal" href="scanner-arrivee.html"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg> Scanner l'arrivée</a>
+    </div>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Vos proches suivent la course</h2></div>
+      
+      <ul class="liste">
+        
+        <li class="element">
+          <span class="avatar">M</span>
+          <span class="grow"><strong>Maman</strong><small>0850000001</small></span>
+          <a class="btn btn-secondaire btn-petit" href="https://wa.me/243850000001?text=Je%20suis%20en%20course%20avec%20KendeSafe.%20Suis%20mon%20trajet%20en%20direct%20%3A%20http%3A//localhost%3A5000/suivi/c023eac88c2ece0c5011160a068260ec" target="_blank" rel="noopener"><svg class="ico " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg> Envoyer</a>
+        </li>
+        
+        <li class="element">
+          <span class="avatar">G</span>
+          <span class="grow"><strong>Grâce</strong><small>0810000002</small></span>
+          <a class="btn btn-secondaire btn-petit" href="https://wa.me/243810000002?text=Je%20suis%20en%20course%20avec%20KendeSafe.%20Suis%20mon%20trajet%20en%20direct%20%3A%20http%3A//localhost%3A5000/suivi/c023eac88c2ece0c5011160a068260ec" target="_blank" rel="noopener"><svg class="ico " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg> Envoyer</a>
+        </li>
+        
+      </ul>
+      
+      <p class="faible" style="margin-top: 12px">Lien de suivi : <a href="../suivi/index.html" target="_blank" rel="noopener">suivi.html</a></p>
+    </section>
+  </div>
+</div>
+
+<!-- Fenêtre "Tout va bien ?" (déviation ou arrêt prolongé) -->
+<div class="modal cache" id="modal-alerte" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+  <div class="modal-boite">
+    <span class="pastille danger"><svg class="ico " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg></span>
+    <h2 id="modal-titre">Tout va bien ?</h2>
+    <p class="doux" id="modal-texte">Le véhicule s'est écarté du trajet prévu.</p>
+    <div class="compte-rebours" id="compte-rebours">0:30</div>
+    <button class="btn btn-principal btn-large" type="button" id="btn-ok">Oui, tout va bien</button>
+    <button class="btn btn-danger btn-large" type="button" id="btn-alerter">Non, alerter mes proches</button>
+    <p class="faible" style="margin-top: 12px">Sans réponse, l'alerte part automatiquement.</p>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+
+  <script>
+    window.KS = { csrf: "4dc629fedbed39aafdb9682a0ca843ef" };
+  </script>
+  <script src="index.js"></script>
+  
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>
+  KendeDemo.pageCourse({
+    courseId: 15,
+    positions: [[-4.3105, 15.3136], [-4.315, 15.314], [-4.323, 15.3155], [-4.332, 15.312], [-4.342, 15.3135], [-4.351, 15.316], [-4.359, 15.315]],
+    destination: [-4.403, 15.317],
+    lienSuivi: "suivi.html",
+    intervalle: 15,
+    arretMin: 5,
+    deviationM: 400,
+    reponseS: 30,
+    partager: false
+  });
+</script>
+
+</body>
+</html>

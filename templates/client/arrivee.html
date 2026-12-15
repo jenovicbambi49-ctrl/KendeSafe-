@@ -1,0 +1,31 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Arrivée{% endblock %}
+
+{% block content %}
+<div style="max-width: 520px; margin: 0 auto" class="pile">
+  <div class="qr-valide">
+    <span class="pastille">{{ icon('check', 22) }}</span>
+    <div><strong>QR du véhicule confirmé · {{ v.plaque }}</strong><br><small class="doux">C'est bien le véhicule de votre course.</small></div>
+  </div>
+
+  <section class="carte">
+    <h1 style="margin-bottom: 8px">Où êtes-vous descendu ?</h1>
+    <p class="doux" style="margin-bottom: 20px">Départ à {{ c.heure_depart|heure }} · {{ c.depart_adresse or 'position GPS' }}</p>
+
+    <form method="post" class="pile form-arrivee">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="t" value="{{ token }}">
+      <input type="hidden" name="lat"><input type="hidden" name="lng">
+      <button class="btn btn-principal btn-large btn-grand" name="statut" value="arrivee" type="submit">
+        {{ icon('flag', 20) }} Arrivé à destination
+      </button>
+      <button class="btn btn-secondaire btn-large btn-grand" name="statut" value="mi_chemin" type="submit">
+        {{ icon('pin', 20) }} Je descends à mi-chemin
+      </button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}<script>KendeSafe.remplirPosition();</script>{% endblock %}

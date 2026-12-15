@@ -1,0 +1,65 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, avatar, etoiles %}
+{% set onglet = 'courses' %}
+{% block title %}Détail de la course{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+
+{% block content %}
+<a class="lien-retour" href="{{ url_for('client.historique') }}">{{ icon('arrow-left', 18) }} Mes courses</a>
+
+<div class="grille grille-2">
+  <div class="pile">
+    <div class="carte-map petite"><div id="map" class="map"></div></div>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Reçu de course n° {{ c.id }}</h2>{{ c.statut|statut|safe }}</div>
+      <dl class="infos">
+        <div><dt>Date</dt><dd>{{ c.heure_depart|date }}</dd></div>
+        <div><dt>Départ</dt><dd>{{ c.heure_depart|heure }} · {{ c.depart_adresse or 'GPS' }}</dd></div>
+        <div><dt>Arrivée</dt><dd>{{ c.heure_arrivee|heure }} · {{ c.destination_prevue or 'GPS' }}</dd></div>
+        <div><dt>Durée</dt><dd>{{ c|duree }}</dd></div>
+        <div><dt>Distance</dt><dd>{{ c.distance_km or 0 }} km</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="pile">
+    <section class="carte">
+      <div class="element" style="border: none; padding: 0; background: none">
+        {{ avatar(v.chauffeur_nom, v.chauffeur_photo) }}
+        <span class="grow"><strong>{{ v.chauffeur_nom }}</strong><small>{{ v.marque }} {{ v.modele }} {{ v.couleur|lower }} · {{ v.plaque }}</small></span>
+      </div>
+      {% if ev %}
+      <p style="margin-top: 14px">Votre note : {{ etoiles(ev.note) }}</p>
+      {% if ev.motif_signalement %}<p class="faible">Signalement : {{ ev.motif_signalement }}</p>{% endif %}
+      {% elif c.statut in ['arrivee', 'mi_chemin'] %}
+      <a class="btn btn-secondaire btn-large" style="margin-top: 14px" href="{{ url_for('client.fin', course_id=c.id) }}">{{ icon('star', 18) }} Noter la course</a>
+      {% endif %}
+    </section>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Objet oublié ?</h2></div>
+      {% for o in objets %}
+      <div class="element" style="margin-bottom: 10px">
+        <span class="pastille warn">{{ icon('package') }}</span>
+        <span class="grow"><strong>{{ o.description }}</strong><small>Déclaré le {{ o.created_at|date }}</small></span>
+        {{ o.statut|statut|safe }}
+      </div>
+      {% endfor %}
+      <form method="post" action="{{ url_for('client.objet_perdu', course_id=c.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <div class="champ">
+          <label for="description">Décrivez l'objet</label>
+          <input id="description" name="description" placeholder="Ex. : sac noir avec un ordinateur" maxlength="500">
+        </div>
+        <button class="btn btn-secondaire btn-large" type="submit">{{ icon('package', 18) }} Déclarer l'objet</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script>KendeSafe.carteTrajet("map", {{ coords(positions)|tojson }}, {{ [c.dest_lat|float, c.dest_lng|float]|tojson if c.dest_lat else 'null' }});</script>
+{% endblock %}

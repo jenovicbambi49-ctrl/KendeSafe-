@@ -1,0 +1,52 @@
+{# Mise en page de l'application (client et chauffeur)
+   Téléphone : barre d'onglets en bas  ·  Ordinateur : menu à gauche #}
+{% extends "base.html" %}
+{% from "macros.html" import icon, flashes, avatar %}
+{% block body_class %}page-app{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+
+  <nav class="app-nav" aria-label="Navigation principale">
+    <a class="brand brand-nav" href="{{ url_for('client.tableau') if role == 'client' else url_for('chauffeur.tableau') }}">
+      <span class="brand-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo KendeSafe"></span>
+      <span class="brand-name">Kende<b>Safe</b></span>
+    </a>
+
+    {% if role == 'client' %}
+      {% set onglet = onglet|default('') %}
+      <a class="nav-link {{ 'actif' if onglet == 'accueil' }}" href="{{ url_for('client.tableau') }}">{{ icon('home', 22) }}<span>Accueil</span></a>
+      <a class="nav-link {{ 'actif' if onglet == 'courses' }}" href="{{ url_for('client.historique') }}">{{ icon('route', 22) }}<span>Courses</span></a>
+      <a class="nav-link nav-scan" href="{{ url_for('client.scanner') }}" aria-label="Scanner un véhicule">{{ icon('scan', 26) }}<span>Scanner</span></a>
+      <a class="nav-link {{ 'actif' if onglet == 'contacts' }}" href="{{ url_for('client.contacts') }}">{{ icon('users', 22) }}<span>Proches</span></a>
+      <a class="nav-link {{ 'actif' if onglet == 'profil' }}" href="{{ url_for('client.parametres') }}">{{ icon('settings', 22) }}<span>Paramètres</span></a>
+    {% else %}
+      <a class="nav-link {{ 'actif' if onglet == 'accueil' }}" href="{{ url_for('chauffeur.tableau') }}">{{ icon('grid', 22) }}<span>Tableau</span></a>
+      <a class="nav-link {{ 'actif' if onglet == 'courses' }}" href="{{ url_for('chauffeur.courses') }}">{{ icon('route', 22) }}<span>Courses</span></a>
+      <a class="nav-link {{ 'actif' if onglet == 'profil' }}" href="{{ url_for('chauffeur.parametres') }}">{{ icon('settings', 22) }}<span>Paramètres</span></a>
+    {% endif %}
+
+    <a class="nav-link nav-logout" href="{{ url_for('client.deconnexion') }}">{{ icon('logout', 22) }}<span>Déconnexion</span></a>
+  </nav>
+
+  <div class="app-main">
+    <header class="app-top">
+      {% block top %}
+      <a class="brand" href="/">
+        <span class="brand-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo KendeSafe"></span>
+        <span class="brand-name">Kende<b>Safe</b></span>
+      </a>
+      <a class="top-user" href="{{ url_for('client.parametres') if role == 'client' else url_for('chauffeur.parametres') }}">
+        <span class="cache-mobile">{{ nom_utilisateur }}</span>{{ avatar(nom_utilisateur or '?', photo_utilisateur, 'avatar-sm') }}
+      </a>
+      {% endblock %}
+    </header>
+
+    {{ flashes() }}
+
+    <main class="app-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

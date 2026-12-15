@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070E19">
+  <meta name="description" content="KendeSafe : vérifiez votre chauffeur, tracez votre course, alertez vos proches.">
+  <title>Suivi de Patrick · KendeSafe</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Icônes Flaticon (UIcons, style "regular rounded") : <i class="fi fi-rr-eye"></i> -->
+  <link rel="stylesheet" href="../vendor/uicons/regular/rounded.css">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+</head>
+<body class="">
+  
+<div class="suivi">
+  <header class="page-titre">
+    <a class="brand" href="../index.html"><span class="brand-logo"><img src="../img/logo.png" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+    <span id="suivi-statut"><span class="badge badge-info">En cours</span></span>
+  </header>
+
+  <div class="course-layout">
+    <div class="carte-map">
+      <div id="map" class="map"></div>
+      <div class="map-chips"><span class="chip"><span class="point"></span><span id="suivi-maj">Mise à jour…</span></span></div>
+    </div>
+
+    <div class="pile">
+      <section class="carte">
+        <p class="surtitre">Suivi en direct</p>
+        <h1 style="margin: 6px 0 8px">Patrick est en course</h1>
+        <p class="doux">Départ à 15:30 · Gombe, bd du 30 Juin<br>
+          Destination : Lemba, UNIKIN</p>
+      </section>
+
+      <div class="flash flash-erreur cache" id="suivi-alerte"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.5zM12 10v4M12 17.5v.5"/></svg><span id="suivi-alerte-texte">Alerte</span></div>
+
+      <section class="carte">
+        <div class="element" style="border: none; padding: 0; background: none">
+          <img class="avatar " src="../uploads/demo_10.jpg" alt="Photo de Jean-Paul Mukendi">
+
+          <span class="grow"><strong>Jean-Paul Mukendi</strong><small>Chauffeur vérifié · Kin Express Taxi</small></span>
+        </div>
+        <div class="plaque-bloc" style="margin-top: 16px">
+          <div class="plein"><small>Plaque</small><span class="plaque">1234 AB 01</span></div>
+          <div><small>Véhicule</small><strong>Toyota Ist</strong></div>
+          <div><small>Couleur</small><strong>Bleue</strong></div>
+        </div>
+      </section>
+      <p class="faible">En cas de danger immédiat, appelez la police. Gardez ce lien : il contient le trajet complet.</p>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    window.KS = { csrf: "4dc629fedbed39aafdb9682a0ca843ef" };
+  </script>
+  <script src="index.js"></script>
+  
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>KendeDemo.pageSuivi([[-4.3105, 15.3136], [-4.315, 15.314], [-4.323, 15.3155], [-4.332, 15.312], [-4.342, 15.3135], [-4.351, 15.316], [-4.359, 15.315]], [-4.403, 15.317]);</script>
+
+</body>
+</html>

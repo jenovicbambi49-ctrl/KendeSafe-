@@ -1,0 +1,51 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Alertes{% endblock %}
+{% block titre %}Alertes de sécurité{% endblock %}
+
+{% block content %}
+<div class="barre-outils">
+  <nav class="filtres" aria-label="Filtrer les alertes">
+    <a class="{{ 'actif' if not statut }}" href="{{ url_for('admin.alertes') }}">Toutes</a>
+    <a class="{{ 'actif' if statut == 'nouvelle' }}" href="{{ url_for('admin.alertes', statut='nouvelle') }}">Nouvelles</a>
+    <a class="{{ 'actif' if statut == 'en_cours' }}" href="{{ url_for('admin.alertes', statut='en_cours') }}">En traitement</a>
+    <a class="{{ 'actif' if statut == 'traitee' }}" href="{{ url_for('admin.alertes', statut='traitee') }}">Traitées</a>
+  </nav>
+</div>
+
+<div class="pile" style="gap: 12px">
+  {% for a in alertes %}
+  <article class="alerte-carte {{ 'nouvelle' if a.statut_traitement == 'nouvelle' }}">
+    <span class="pastille {{ 'danger' if a.type in ['sos', 'deviation', 'vehicule_non_reconnu'] else 'warn' }}">{{ icon('alert', 20) }}</span>
+    <div class="grow">
+      <h3>{{ a.type|type_alerte }} {{ a.statut_traitement|statut|safe }}</h3>
+      <p>
+        {{ a.created_at|dateheure }}
+        {% if a.client_nom %} · Client : <strong>{{ a.client_nom }}</strong> (<a href="tel:{{ a.client_tel }}">{{ a.client_tel }}</a>){% endif %}
+        {% if a.chauffeur_nom %} · Chauffeur : {{ a.chauffeur_nom }}{% endif %}
+        {% if a.plaque %} · {{ a.plaque }}{% endif %}
+      </p>
+      {% if a.message %}<p>« {{ a.message }} »</p>{% endif %}
+      {% if a.traitee_par %}<p class="faible">Traitée par {{ a.admin_nom }}{% if a.traitee_at %} · {{ a.traitee_at|dateheure }}{% endif %}</p>{% endif %}
+
+      <div class="actions">
+        {% if a.course_id %}<a class="btn btn-secondaire btn-petit" href="{{ url_for('admin.course', course_id=a.course_id) }}">{{ icon('eye', 16) }} Voir la course</a>{% endif %}
+        {% if a.latitude %}<a class="btn btn-secondaire btn-petit" href="https://www.openstreetmap.org/?mlat={{ a.latitude }}&mlon={{ a.longitude }}#map=17/{{ a.latitude }}/{{ a.longitude }}" target="_blank" rel="noopener">{{ icon('pin', 16) }} Position</a>{% endif %}
+        {% if a.statut_traitement != 'en_cours' and a.statut_traitement != 'traitee' %}
+        <form method="post" action="{{ url_for('admin.alerte_statut', aid=a.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-secondaire btn-petit" name="statut" value="en_cours">Prendre en charge</button></form>
+        {% endif %}
+        {% if a.statut_traitement != 'traitee' %}
+        <form method="post" action="{{ url_for('admin.alerte_statut', aid=a.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-principal btn-petit" name="statut" value="traitee">{{ icon('check', 16) }} Marquer traitée</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div class="carte vide">{{ icon('check', 36) }}<p>Aucune alerte dans cette catégorie.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts_admin %}{% if statut == 'nouvelle' or not statut %}<script>KendeAdmin.rechargerSiNouvelle({{ alertes_nouvelles }});</script>{% endif %}{% endblock %}

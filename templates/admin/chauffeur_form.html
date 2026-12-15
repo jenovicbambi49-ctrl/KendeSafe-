@@ -1,0 +1,76 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, avatar, champ_photo, champ_mdp %}
+{% block title %}{{ ch.nom if ch else 'Nouveau chauffeur' }}{% endblock %}
+{% block titre %}{{ ch.nom if ch else 'Nouveau chauffeur' }}{% endblock %}
+
+{% block content %}
+<a class="lien-retour" href="{{ url_for('admin.chauffeurs') }}">{{ icon('arrow-left', 18) }} Chauffeurs</a>
+
+<div class="grille-admin large">
+  <form class="carte" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="carte-titre"><h2>Informations</h2>{% if ch %}{{ ch.statut_verification|statut|safe }}{% endif %}</div>
+
+    <div class="form-ligne">
+      <div class="champ"><label for="nom">Nom complet</label><input id="nom" name="nom" value="{{ ch.nom if ch }}" required></div>
+      <div class="champ"><label for="telephone">Téléphone (identifiant)</label><input id="telephone" name="telephone" type="tel" value="{{ ch.telephone if ch }}" required></div>
+      <div class="champ"><label for="numero_permis">N° de permis</label><input id="numero_permis" name="numero_permis" value="{{ ch.numero_permis if ch and ch.numero_permis }}"></div>
+      <div class="champ"><label for="entreprise_id">Entreprise</label>
+        <select id="entreprise_id" name="entreprise_id">
+          <option value="">Indépendant</option>
+          {% for e in entreprises %}<option value="{{ e.id }}" {{ 'selected' if ch and ch.entreprise_id == e.id }}>{{ e.nom }}</option>{% endfor %}
+        </select></div>
+      <div class="champ"><label for="statut_verification">Vérification</label>
+        <select id="statut_verification" name="statut_verification">
+          {% for val, lab in [('en_attente', 'En attente'), ('verifie', 'Vérifié'), ('refuse', 'Refusé'), ('suspendu', 'Suspendu')] %}
+          <option value="{{ val }}" {{ 'selected' if ch and ch.statut_verification == val }}>{{ lab }}</option>{% endfor %}
+        </select></div>
+      {{ champ_mdp('mot_de_passe', 'Nouveau mot de passe' if ch else 'Mot de passe initial', autocomplete='new-password',
+                   required=not ch, minlength=6, aide='Laissez vide pour ne pas changer.' if ch else '') }}
+    </div>
+    {{ champ_photo('Photo du chauffeur', ch.photo if ch else None) }}
+
+    <button class="btn btn-principal" type="submit">{{ icon('check', 18) }} Enregistrer</button>
+  </form>
+
+  <div class="pile">
+    {% if ch %}
+    <section class="carte fiche">
+      {{ avatar(ch.nom, ch.photo, 'avatar-xl') }}
+      <h2>{{ ch.nom }}</h2>
+      <p class="doux">★ {{ ch.note_moyenne }} · {{ ch.nb_courses }} courses · permis {{ ch.numero_permis or '—' }}</p>
+      {% if ch.motif_refus %}<p class="faible">Motif du refus : {{ ch.motif_refus }}</p>{% endif %}
+      {% if ch.statut_verification in ['en_attente', 'refuse'] %}
+      <form method="post" action="{{ url_for('admin.chauffeur_statut', cid=ch.id) }}" class="actions" style="justify-content: center">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-principal" name="statut" value="verifie">{{ icon('check', 18) }} Valider ce chauffeur</button>
+      </form>
+      {% endif %}
+    </section>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Véhicules</h2><a href="{{ url_for('admin.vehicule_form') }}">+ Ajouter</a></div>
+      {% for v in vehicules %}
+      <a class="element" href="{{ url_for('admin.vehicule_form', vid=v.id) }}" style="margin-bottom: 8px">
+        <span class="pastille">{{ icon('car') }}</span>
+        <span class="grow"><strong>{{ v.plaque }}</strong><small>{{ v.marque }} {{ v.modele }} {{ v.couleur|lower }}</small></span>
+        {{ icon('qr') }}
+      </a>
+      {% else %}<p class="doux">Aucun véhicule associé.</p>{% endfor %}
+    </section>
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Dernières courses</h2></div>
+      {% for c in courses %}
+      <a class="element" href="{{ url_for('admin.course', course_id=c.id) }}" style="margin-bottom: 8px">
+        <span class="grow"><strong>#{{ c.id }} · {{ c.client_nom }}</strong><small>{{ c.heure_depart|dateheure }}</small></span>
+        {{ c.statut|statut|safe }}
+      </a>
+      {% else %}<p class="doux">Aucune course.</p>{% endfor %}
+    </section>
+    {% else %}
+    <section class="carte"><p class="doux">Après l'enregistrement, ajoutez le véhicule du chauffeur pour générer son QR code.</p></section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

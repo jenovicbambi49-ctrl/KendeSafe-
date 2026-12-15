@@ -1,0 +1,98 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, avatar, etoiles %}
+{% block title %}Fiche du chauffeur{% endblock %}
+
+{% block content %}
+<a class="lien-retour" href="{{ url_for('client.tableau') }}">{{ icon('arrow-left', 18) }} Retour</a>
+
+<div class="grille fiche-layout">
+  <div class="pile">
+    {% if qr_ok %}
+    <div class="qr-valide">
+      <span class="pastille">{{ icon('check', 22) }}</span>
+      <div><strong>QR code authentique</strong><br><small class="doux">Signé par KendeSafe · correspond à ce véhicule</small></div>
+    </div>
+    {% endif %}
+
+    <section class="carte fiche">
+      {{ avatar(v.chauffeur_nom or '?', v.chauffeur_photo, 'avatar-xl') }}
+      <h1>{{ v.chauffeur_nom or 'Aucun chauffeur associé' }}</h1>
+      <div class="badges">
+        {% if v.statut_verification == 'verifie' %}
+          <span class="badge badge-ok">{{ icon('shield-check', 14) }} Identité vérifiée</span>
+        {% else %}
+          <span class="badge badge-danger">{{ icon('alert', 14) }} Chauffeur non vérifié</span>
+        {% endif %}
+        <span class="badge badge-muted">★ {{ v.note_moyenne or '—' }} · {{ v.nb_courses or 0 }} courses</span>
+      </div>
+      <p class="faible">Transport partenaire : {{ v.entreprise_nom or 'Indépendant' }}</p>
+    </section>
+
+    <section class="plaque-bloc">
+      <div class="plein"><small>Plaque</small><span class="plaque">{{ v.plaque }}</span></div>
+      <div><small>Véhicule</small><strong>{{ v.marque }} {{ v.modele }}</strong></div>
+      <div><small>Couleur</small><strong>{{ v.couleur }}</strong></div>
+    </section>
+  </div>
+
+  <div class="pile">
+    <div class="verifier-liste">
+      <strong>Avant de monter, vérifiez :</strong>
+      ✓ la plaque &nbsp;·&nbsp; ✓ la couleur &nbsp;·&nbsp; ✓ le visage du chauffeur
+    </div>
+
+    {% if qr_ok and v.statut_verification == 'verifie' %}
+    <form class="carte" method="post" action="{{ url_for('client.demarrer') }}" id="form-depart">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="t" value="{{ token }}">
+      <input type="hidden" name="lat"><input type="hidden" name="lng"><input type="hidden" name="adresse">
+      <input type="hidden" name="dest_lat"><input type="hidden" name="dest_lng">
+      <h2 style="margin-bottom: 14px">Où allez-vous ?</h2>
+      <div class="champ destination-zone">
+        <label for="destination">Destination</label>
+        <input id="destination" name="destination" placeholder="Quartier, avenue, lieu… (ex. : UNIKIN)" maxlength="200"
+               autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggestions">
+        <ul class="suggestions cache" id="suggestions" role="listbox"></ul>
+        <button class="lien-carte" type="button" id="btn-carte">{{ icon('pin', 16) }} Choisir sur la carte</button>
+      </div>
+      <div class="itineraire-info cache" id="itineraire-info">{{ icon('route', 20) }}<span></span></div>
+      <p class="faible" id="gps-etat" style="margin-bottom: 14px">{{ icon('pin', 16) }} Localisation en cours…</p>
+      <button class="btn btn-principal btn-large btn-grand" type="submit">{{ icon('nav', 20) }} Démarrer la course</button>
+    </form>
+    {% elif qr_ok %}
+    <div class="danger-bloc">
+      <span class="pastille danger">{{ icon('alert', 34) }}</span>
+      <h1>Ne montez pas</h1>
+      <p class="doux">Ce chauffeur n'est pas encore vérifié par KendeSafe.</p>
+    </div>
+    {% else %}
+    <a class="btn btn-principal btn-large btn-grand" href="{{ url_for('client.scanner') }}">{{ icon('scan', 22) }} Scanner le QR pour démarrer</a>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('client.signaler_vehicule') }}" class="form-signaler">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="plaque" value="{{ v.plaque }}">
+      <input type="hidden" name="details" value="Le client indique que ce n'est pas le véhicule ou le chauffeur annoncé">
+      <input type="hidden" name="lat"><input type="hidden" name="lng">
+      <button class="btn btn-contour-danger btn-large" type="submit">{{ icon('flag', 18) }} Ce n'est pas ce véhicule – signaler</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+
+{% block scripts %}
+<!-- Fenêtre : choisir la destination en touchant la carte -->
+<div class="modal cache" id="modal-carte" role="dialog" aria-modal="true" aria-labelledby="carte-titre">
+  <div class="modal-boite large">
+    <h2 id="carte-titre">Touchez votre destination</h2>
+    <p class="doux" id="carte-choix">Déplacez la carte puis touchez l'endroit où vous allez.</p>
+    <div class="mini-carte map" id="mini-carte"></div>
+    <button class="btn btn-principal btn-large" type="button" id="btn-carte-valider">Valider cette destination</button>
+    <button class="btn btn-secondaire btn-large" type="button" id="btn-carte-annuler">Annuler</button>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script>KendeSafe.pageDepart();</script>
+{% endblock %}

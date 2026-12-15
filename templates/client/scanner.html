@@ -1,0 +1,44 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Scanner{% endblock %}
+
+{% block content %}
+<div style="max-width: 520px; margin: 0 auto">
+  <a class="lien-retour" href="{{ url_for('client.course', course_id=course.id) if course else url_for('client.tableau') }}">{{ icon('arrow-left', 18) }} Retour</a>
+
+  <div class="page-titre">
+    <div>
+      <p class="surtitre">{{ 'Scan d\'arrivée' if mode == 'arrivee' else 'Scan de départ' }}</p>
+      <h1>{{ 'Confirmez votre arrivée' if mode == 'arrivee' else 'Scannez le QR du véhicule' }}</h1>
+      <p class="doux">Placez le QR code collé dans le véhicule à l'intérieur du cadre.</p>
+    </div>
+  </div>
+
+  <div class="scanner-zone">
+    <div id="lecteur-qr"></div>
+    <p class="scanner-message" id="scanner-message">{{ icon('camera', 28) }}<br>Autorisez l'accès à la caméra…</p>
+    <div class="scanner-cadre">
+      <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
+    </div>
+  </div>
+
+  <div class="separateur">ou saisissez le code imprimé sous le QR</div>
+
+  <form id="form-code" class="recherche-plaque">
+    <label for="code-manuel" class="sr-only">Code du QR</label>
+    <input id="code-manuel" class="code" placeholder="Ex. : 1.1.a3f9…" autocomplete="off" required>
+    <button class="btn btn-principal" type="submit">{{ icon('arrow-right') }}<span class="sr-only">Valider</span></button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/html5-qrcode/html5-qrcode.min.js') }}"></script>
+<script>
+  KendeSafe.pageScanner({
+    mode: "{{ mode }}",
+    urlDepart: "{{ url_for('client.confirmer') }}",
+    urlArrivee: "{{ url_for('client.arrivee', course_id=course.id) if course else '' }}"
+  });
+</script>
+{% endblock %}

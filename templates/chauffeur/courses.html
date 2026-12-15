@@ -1,0 +1,24 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, etoiles %}
+{% set onglet = 'courses' %}
+{% block title %}Mes courses{% endblock %}
+
+{% block content %}
+<div class="page-titre"><div><h1>Mes courses</h1><p class="doux">{{ courses|length }} dernières courses</p></div></div>
+{% if courses %}
+<ul class="liste">
+  {% for c in courses %}
+  <li class="element">
+    <span class="avatar">{{ initiales(c.client_nom) }}</span>
+    <span class="grow">
+      <strong>{{ c.client_nom }} · {{ c.depart_adresse or 'Départ' }} → {{ c.destination_prevue or 'Destination' }}</strong>
+      <small>{{ c.heure_depart|date }} · {{ c.heure_depart|heure }} – {{ c.heure_arrivee|heure }}{% if c.note %} · {{ etoiles(c.note) }}{% endif %}</small>
+    </span>
+    {{ c.statut|statut|safe }}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="carte vide">{{ icon('route', 36) }}<p>Aucune course pour l'instant.</p></div>
+{% endif %}
+{% endblock %}

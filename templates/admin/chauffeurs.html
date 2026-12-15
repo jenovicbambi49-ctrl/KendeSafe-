@@ -1,0 +1,67 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, avatar %}
+{% block title %}Chauffeurs{% endblock %}
+{% block titre %}Chauffeurs{% endblock %}
+
+{% block content %}
+<div class="barre-outils">
+  <form method="get">
+    <input type="hidden" name="statut" value="{{ statut }}">
+    <label for="q" class="sr-only">Rechercher</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Nom, téléphone ou plaque…">
+    <button class="btn btn-secondaire" type="submit">{{ icon('search', 18) }}</button>
+  </form>
+  <a class="btn btn-principal" href="{{ url_for('admin.chauffeur_form') }}">{{ icon('plus', 18) }} Nouveau chauffeur</a>
+</div>
+<nav class="filtres">
+  {% for val, lab in [('', 'Tous'), ('en_attente', 'À valider' ~ (' (' ~ chauffeurs_attente ~ ')' if chauffeurs_attente else '')), ('verifie', 'Vérifiés'), ('refuse', 'Refusés'), ('suspendu', 'Suspendus')] %}
+  <a class="{{ 'actif' if statut == val }}" href="{{ url_for('admin.chauffeurs', statut=val, q=q) }}">{{ lab }}</a>
+  {% endfor %}
+</nav>
+
+<div class="table-boite">
+  <table class="tableau">
+    <thead><tr><th>Chauffeur</th><th>Entreprise</th><th>Véhicule</th><th>Note</th><th>Courses</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for ch in chauffeurs %}
+      <tr>
+        <td class="principal" data-label="Chauffeur">
+          <a class="nom" href="{{ url_for('admin.chauffeur_form', cid=ch.id) }}">{{ avatar(ch.nom, ch.photo) }}<span>{{ ch.nom }}<small>{{ ch.telephone }}</small></span></a>
+        </td>
+        <td data-label="Entreprise">{{ ch.entreprise_nom or 'Indépendant' }}</td>
+        <td data-label="Véhicule">{% if ch.plaque %}<strong>{{ ch.plaque }}</strong><br><small class="faible">{{ ch.marque }} {{ ch.modele }} {{ ch.couleur|lower }}</small>{% else %}—{% endif %}</td>
+        <td data-label="Note">★ {{ ch.note_moyenne }}</td>
+        <td data-label="Courses">{{ ch.nb_courses }}</td>
+        <td data-label="Statut">{{ ch.statut_verification|statut|safe }}{% if ch.motif_refus %}<br><small class="faible">{{ ch.motif_refus }}</small>{% endif %}</td>
+        <td data-label="Actions">
+          <div class="actions">
+            {% if ch.statut_verification != 'verifie' %}
+            <form method="post" action="{{ url_for('admin.chauffeur_statut', cid=ch.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+              <button class="btn btn-principal btn-petit" name="statut" value="verifie">{{ icon('check', 16) }} Valider</button></form>
+            {% endif %}
+            {% if ch.statut_verification in ['en_attente'] %}
+            <details class="refus">
+              <summary class="btn btn-contour-danger btn-petit">Refuser</summary>
+              <form method="post" action="{{ url_for('admin.chauffeur_statut', cid=ch.id) }}" class="refus-form">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <label for="motif-{{ ch.id }}" class="label">Motif envoyé au chauffeur</label>
+                <input id="motif-{{ ch.id }}" name="motif" placeholder="Ex. : photo floue, permis illisible" required minlength="5">
+                <button class="btn btn-danger btn-petit" name="statut" value="refuse">Confirmer le refus</button>
+              </form>
+            </details>
+            {% endif %}
+            {% if ch.statut_verification == 'verifie' %}
+            <form method="post" action="{{ url_for('admin.chauffeur_statut', cid=ch.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+              <button class="btn btn-contour-danger btn-petit" name="statut" value="suspendu" data-confirmer="Suspendre {{ ch.nom }} ? Ses clients verront « non vérifié ».">Suspendre</button></form>
+            {% endif %}
+            <a class="btn btn-secondaire btn-petit" href="{{ url_for('admin.chauffeur_form', cid=ch.id) }}" aria-label="Modifier {{ ch.nom }}">{{ icon('edit', 16) }}</a>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="vide">Aucun chauffeur.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

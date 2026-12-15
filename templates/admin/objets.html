@@ -1,0 +1,28 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Objets perdus{% endblock %}
+{% block titre %}Objets perdus{% endblock %}
+
+{% block content %}
+<div class="pile" style="gap: 12px">
+  {% for o in objets %}
+  <article class="alerte-carte">
+    <span class="pastille warn">{{ icon('package', 20) }}</span>
+    <div class="grow">
+      <h3>{{ o.description }} {{ o.statut|statut|safe }}</h3>
+      <p>Course <a href="{{ url_for('admin.course', course_id=o.course_id) }}">#{{ o.course_id }}</a> du {{ o.heure_depart|date }} · {{ o.plaque }}</p>
+      <p>Client : {{ o.client_nom }} (<a href="tel:{{ o.client_tel }}">{{ o.client_tel }}</a>) · Chauffeur : {{ o.chauffeur_nom or '—' }}{% if o.chauffeur_tel %} (<a href="tel:{{ o.chauffeur_tel }}">{{ o.chauffeur_tel }}</a>){% endif %}</p>
+      <form class="actions" method="post">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="id" value="{{ o.id }}">
+        {% for val, lab in [('retrouve', 'Retrouvé'), ('rendu', 'Rendu au client'), ('clos', 'Clore')] %}
+        {% if o.statut != val %}<button class="btn btn-secondaire btn-petit" name="statut" value="{{ val }}">{{ lab }}</button>{% endif %}
+        {% endfor %}
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <div class="carte vide">{{ icon('package', 36) }}<p>Aucun objet déclaré.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

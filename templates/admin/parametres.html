@@ -1,0 +1,34 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, avatar, champ_mdp, champ_photo %}
+{% block title %}Paramètres{% endblock %}
+{% block titre %}Mes paramètres{% endblock %}
+
+{% block content %}
+<div class="grille-admin large">
+  <form class="carte" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h2 class="form-section">{{ icon('user', 20) }} Mes coordonnées</h2>
+    {{ champ_photo('Ma photo', a.photo, obligatoire=False, aide='Elle apparaît en haut de l\'administration.') }}
+    <div class="form-ligne">
+      <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" value="{{ a.nom }}" required></div>
+      <div class="champ"><label for="email">Email de connexion</label><input id="email" name="email" type="email" value="{{ a.email }}" required></div>
+    </div>
+
+    <h2 class="form-section">{{ icon('lock', 20) }} Mot de passe</h2>
+    <p class="aide">Laissez vide pour garder le mot de passe actuel.</p>
+    {{ champ_mdp('actuel', 'Mot de passe actuel', required=False, minlength=0) }}
+    <div class="form-ligne">
+      {{ champ_mdp('nouveau', 'Nouveau mot de passe', autocomplete='new-password', required=False, minlength=8, aide='8 caractères minimum.') }}
+      {{ champ_mdp('confirmation', 'Confirmer', autocomplete='new-password', required=False, minlength=8) }}
+    </div>
+    <button class="btn btn-principal" type="submit">{{ icon('check', 18) }} Enregistrer</button>
+  </form>
+
+  <section class="carte fiche">
+    {{ avatar(a.nom, a.photo, 'avatar-xl') }}
+    <h2>{{ a.nom }}</h2>
+    <p class="doux">{{ a.email }}</p>
+    <p class="faible">Administrateur depuis le {{ a.created_at.strftime('%d/%m/%Y') }}</p>
+  </section>
+</div>
+{% endblock %}

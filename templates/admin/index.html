@@ -1,0 +1,111 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon, avatar %}
+{% block title %}Tableau de bord{% endblock %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block head_admin %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+
+{% block content %}
+<div class="kpis">
+  <a class="kpi {{ 'kpi-alerte' if k.alertes }}" href="{{ url_for('admin.alertes', statut='nouvelle') }}">
+    <span class="pastille danger">{{ icon('alert', 20) }}</span><strong id="kpi-alertes">{{ k.alertes }}</strong><span>alertes à traiter</span></a>
+  <a class="kpi" href="{{ url_for('admin.courses', statut='en_cours') }}">
+    <span class="pastille">{{ icon('nav', 20) }}</span><strong id="kpi-en-cours">{{ k.en_cours }}</strong><span>courses en cours</span></a>
+  <a class="kpi" href="{{ url_for('admin.courses') }}">
+    <span class="pastille">{{ icon('route', 20) }}</span><strong>{{ k.courses_jour }}</strong><span>courses aujourd'hui</span></a>
+  <a class="kpi" href="{{ url_for('admin.chauffeurs') }}">
+    <span class="pastille">{{ icon('shield-check', 20) }}</span><strong>{{ k.chauffeurs }}</strong><span>chauffeurs vérifiés</span></a>
+  <a class="kpi" href="{{ url_for('admin.chauffeurs', statut='en_attente') }}">
+    <span class="pastille warn">{{ icon('clock', 20) }}</span><strong>{{ k.a_verifier }}</strong><span>à vérifier</span></a>
+  <a class="kpi" href="{{ url_for('admin.clients') }}">
+    <span class="pastille">{{ icon('users', 20) }}</span><strong>{{ k.clients }}</strong><span>clients</span></a>
+</div>
+
+<div class="grille-admin large">
+  <div class="pile">
+    <section class="carte">
+      <div class="carte-titre">
+        <h2>Courses en direct</h2>
+        <span class="faible" id="live-maj">actualisé toutes les 10 s</span>
+      </div>
+      <div class="carte-live" id="carte-live"></div>
+    </section>
+
+    <section class="carte">
+      <div class="carte-titre">
+        <h2>Courses sur 14 jours</h2>
+        <span class="faible">{{ k.courses_total }} au total · note moyenne {{ k.note or '—' }}/5</span>
+      </div>
+      <div class="graphique" role="img" aria-label="Nombre de courses par jour sur les 14 derniers jours">
+        {% for s in serie %}
+        <div class="barre {{ 'aujourdhui' if loop.last }}">
+          <span class="barre-valeur">{{ s.nb if s.nb }}</span>
+          <span class="barre-remplie" style="height: {{ (s.nb / maxi * 100)|round }}%"></span>
+          <span class="barre-jour">{{ s.jour.day }}/{{ s.jour.month }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <div class="pile">
+    <section>
+      <div class="carte-titre"><h2>Dernières alertes</h2><a href="{{ url_for('admin.alertes') }}">Tout voir</a></div>
+      <div class="pile" style="gap: 10px">
+        {% for a in alertes %}
+        <div class="alerte-carte {{ 'nouvelle' if a.statut_traitement == 'nouvelle' }}">
+          <span class="pastille {{ 'danger' if a.statut_traitement == 'nouvelle' else '' }}">{{ icon('alert', 18) }}</span>
+          <div class="grow">
+            <h3>{{ a.type|type_alerte }} {{ a.statut_traitement|statut|safe }}</h3>
+            <p>{{ a.client_nom or 'Chauffeur' }} · {{ a.created_at|dateheure }}</p>
+          </div>
+        </div>
+        {% else %}
+        <div class="carte vide">{{ icon('check', 30) }}<p>Aucune alerte.</p></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if attente %}
+    <section class="carte carte-attente">
+      <div class="carte-titre"><h2>Chauffeurs à valider</h2><a href="{{ url_for('admin.chauffeurs', statut='en_attente') }}">Tout voir</a></div>
+      <ul class="liste">
+        {% for c in attente %}
+        <li>
+          <a class="element" href="{{ url_for('admin.chauffeur_form', cid=c.id) }}" style="background: var(--surface-2)">
+            {{ avatar(c.nom, c.photo) }}
+            <span class="grow"><strong>{{ c.nom }}</strong><small>{{ c.marque }} {{ c.modele }} · {{ c.plaque }} · inscrit {{ c.created_at|date }}</small></span>
+            <span class="badge badge-warn">À valider</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="carte">
+      <div class="carte-titre"><h2>Meilleurs chauffeurs</h2></div>
+      <ul class="liste">
+        {% for t in top %}
+        <li class="element" style="background: var(--surface-2)">
+          {{ avatar(t.nom, t.photo) }}
+          <span class="grow"><strong>{{ t.nom }}</strong><small>{{ t.nb_courses }} courses</small></span>
+          <span class="badge badge-ok">★ {{ t.note_moyenne }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% if k.objets %}
+    <a class="alerte-carte" href="{{ url_for('admin.objets') }}">
+      <span class="pastille warn">{{ icon('package', 18) }}</span>
+      <div class="grow"><h3>{{ k.objets }} objet{{ 's' if k.objets > 1 }} perdu{{ 's' if k.objets > 1 }} en attente</h3><p>Mettre en relation client et chauffeur</p></div>
+    </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_admin %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script>KendeAdmin.carteLive("carte-live", "{{ url_for('api.admin_live') }}", "{{ url_for('admin.courses') }}");</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}QR non valide{% endblock %}
+{% block body %}
+<div class="erreur-page">
+  <div class="danger-bloc" style="max-width: 480px">
+    <span class="pastille danger">{{ icon('alert', 34) }}</span>
+    <h1>QR code non valide</h1>
+    <p class="doux">Ce QR n'a pas été émis par KendeSafe, ou il a été révoqué.<br><strong style="color:#FFB49C">Ne montez pas dans ce véhicule.</strong></p>
+  </div>
+  <a class="btn btn-principal" href="{{ url_for('client.connexion') }}">Ouvrir KendeSafe</a>
+</div>
+{% endblock %}

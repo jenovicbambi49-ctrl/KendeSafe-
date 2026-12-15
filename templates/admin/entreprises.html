@@ -1,0 +1,42 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Entreprises{% endblock %}
+{% block titre %}Entreprises partenaires{% endblock %}
+
+{% block content %}
+<div class="grille-admin large">
+  <div class="table-boite">
+    <table class="tableau">
+      <thead><tr><th>Entreprise</th><th>Contact</th><th>Chauffeurs</th><th>Courses</th><th>Partenariat</th><th></th></tr></thead>
+      <tbody>
+        {% for e in entreprises %}
+        <tr>
+          <td class="principal" data-label="Entreprise"><span class="nom"><span class="pastille">{{ icon('building', 18) }}</span>{{ e.nom }}</span></td>
+          <td data-label="Contact">{{ e.telephone or '—' }}{% if e.email %}<br><small class="faible">{{ e.email }}</small>{% endif %}</td>
+          <td data-label="Chauffeurs">{{ e.nb_chauffeurs }}</td>
+          <td data-label="Courses">{{ e.nb_courses }}</td>
+          <td data-label="Partenariat">{{ e.statut_partenariat|statut|safe }}</td>
+          <td data-label="Action"><a class="btn btn-secondaire btn-petit" href="{{ url_for('admin.entreprises', modifier=e.id) }}">{{ icon('edit', 16) }} Modifier</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <form class="carte" method="post" id="form-entreprise">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="id" value="{{ edition.id if edition }}">
+    <h2 style="margin-bottom: 16px">{{ 'Modifier ' ~ edition.nom if edition else 'Ajouter une entreprise' }}</h2>
+    <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" value="{{ edition.nom if edition }}" required></div>
+    <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" value="{{ edition.telephone if edition and edition.telephone }}"></div>
+    <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ edition.email if edition and edition.email }}"></div>
+    <div class="champ"><label for="statut_partenariat">Partenariat</label>
+      <select id="statut_partenariat" name="statut_partenariat">
+        {% for val, lab in [('actif', 'Actif'), ('en_attente', 'En attente'), ('suspendu', 'Suspendu')] %}
+        <option value="{{ val }}" {{ 'selected' if edition and edition.statut_partenariat == val }}>{{ lab }}</option>{% endfor %}
+      </select></div>
+    <button class="btn btn-principal btn-large" type="submit">{{ icon('check', 18) }} Enregistrer</button>
+    {% if edition %}<a class="btn btn-secondaire btn-large" style="margin-top: 10px" href="{{ url_for('admin.entreprises') }}">Annuler</a>{% endif %}
+  </form>
+</div>
+{% endblock %}

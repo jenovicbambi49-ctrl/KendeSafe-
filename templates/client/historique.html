@@ -1,0 +1,30 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% set onglet = 'courses' %}
+{% block title %}Mes courses{% endblock %}
+
+{% block content %}
+<div class="page-titre">
+  <div><h1>Mes courses</h1><p class="doux">{{ courses|length }} course{{ 's' if courses|length > 1 }} enregistrée{{ 's' if courses|length > 1 }}</p></div>
+</div>
+
+{% if courses %}
+<ul class="liste">
+  {% for c in courses %}
+  <li>
+    <a class="element" href="{{ url_for('client.course', course_id=c.id) if c.statut in ['en_cours', 'alerte'] else url_for('client.detail', course_id=c.id) }}">
+      <span class="pastille {{ 'warn' if c.statut == 'mi_chemin' else ('danger' if c.statut == 'alerte' else '') }}">{{ icon('car') }}</span>
+      <span class="grow">
+        <strong>{{ c.depart_adresse or 'Départ' }} → {{ c.destination_prevue or 'Destination' }}</strong>
+        <small>{{ c.heure_depart|date }} · {{ c.heure_depart|heure }} · {{ c.chauffeur_nom }} · {{ c.plaque }}</small>
+      </span>
+      {{ c.statut|statut|safe }}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="carte vide">{{ icon('route', 36) }}<p>Vos courses apparaîtront ici.</p>
+  <a class="btn btn-principal" href="{{ url_for('client.scanner') }}" style="margin-top: 16px">{{ icon('scan') }} Scanner un véhicule</a></div>
+{% endif %}
+{% endblock %}

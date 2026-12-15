@@ -1,0 +1,43 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon, avatar %}
+{% set onglet = 'accueil' %}
+{% block title %}Dossier en vérification{% endblock %}
+
+{% block content %}
+<div class="attente">
+  {% if ch.statut_verification == 'refuse' %}
+  <section class="danger-bloc">
+    <span class="pastille danger">{{ icon('x', 34) }}</span>
+    <h1>Dossier à corriger</h1>
+    <p class="doux">L'administration n'a pas pu valider votre inscription.</p>
+    <p class="motif-refus"><strong>Motif :</strong> {{ ch.motif_refus or 'non précisé' }}</p>
+    <a class="btn btn-principal btn-grand" href="{{ url_for('chauffeur.parametres') }}">{{ icon('edit', 18) }} Corriger mes informations</a>
+  </section>
+  {% else %}
+  <section class="carte attente-carte">
+    <span class="sablier">{{ icon('hourglass', 40) }}</span>
+    <h1>Inscription reçue, {{ ch.nom.split()[0] }} !</h1>
+    <p class="doux">Votre dossier est en cours de vérification par l'équipe KendeSafe.
+      Vous pourrez recevoir des clients dès sa validation.</p>
+  </section>
+  {% endif %}
+
+  <section class="carte">
+    <h2 class="form-section">Où en est votre dossier</h2>
+    <ol class="suivi-dossier">
+      <li class="fait"><span class="puce">{{ icon('check', 16) }}</span><div><strong>Inscription envoyée</strong><small>Le {{ ch.created_at.strftime('%d/%m/%Y à %H:%M') }}</small></div></li>
+      <li class="{{ 'bloque' if ch.statut_verification == 'refuse' else 'en-cours' }}"><span class="puce">{{ icon('x' if ch.statut_verification == 'refuse' else 'hourglass', 16) }}</span>
+        <div><strong>Vérification par l'administration</strong><small>Photo, permis et véhicule contrôlés</small></div></li>
+      <li><span class="puce">{{ icon('qr', 16) }}</span><div><strong>QR code activé</strong><small>À coller dans votre véhicule, visible du passager</small></div></li>
+    </ol>
+  </section>
+
+  <section class="carte">
+    <div class="element" style="border: none; padding: 0; background: none">
+      {{ avatar(ch.nom, ch.photo) }}
+      <span class="grow"><strong>{{ ch.nom }}</strong><small>{{ ch.telephone }} · permis {{ ch.numero_permis or '—' }}</small></span>
+    </div>
+    {% if v %}<p class="faible" style="margin-top: 12px">{{ icon('car', 16) }} {{ v.marque }} {{ v.modele }} {{ v.couleur|lower }} · <strong>{{ v.plaque }}</strong></p>{% endif %}
+  </section>
+</div>
+{% endblock %}

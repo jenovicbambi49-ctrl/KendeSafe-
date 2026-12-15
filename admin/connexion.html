@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070E19">
+  <meta name="description" content="KendeSafe : vérifiez votre chauffeur, tracez votre course, alertez vos proches.">
+  <title>Administration · KendeSafe</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Icônes Flaticon (UIcons, style "regular rounded") : <i class="fi fi-rr-eye"></i> -->
+  <link rel="stylesheet" href="../vendor/uicons/regular/rounded.css">
+  <link rel="stylesheet" href="index.css">
+  
+</head>
+<body class="">
+  
+<div class="auth">
+  <aside class="auth-visuel">
+    <span class="surtitre">Centre de sécurité</span>
+    <h2>Toutes les courses. Toutes les alertes. Un seul écran.</h2>
+    <p>Validez les chauffeurs, imprimez les QR codes, suivez les courses en direct et traitez chaque alerte.</p>
+  </aside>
+  <div class="auth-form">
+    <a class="brand" href="../index.html"><span class="brand-logo"><img src="../img/logo.png" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+    <h1>Administration</h1>
+    <p>Accès réservé à l'équipe KendeSafe.</p>
+    
+  
+
+    <form action="index.html" method="get">
+      <div class="champ"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username"></div>
+      <div class="champ">
+  <label for="mot_de_passe">Mot de passe</label>
+  <div class="mdp-zone">
+    <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password"
+           >
+    <button type="button" class="voir-mdp" data-voir="mot_de_passe" aria-label="Afficher le mot de passe" title="Afficher le mot de passe">
+      <i class="fi fi-rr-eye" aria-hidden="true"></i>
+    </button>
+  </div>
+  
+</div>
+      <button class="btn btn-principal btn-large btn-grand" type="submit"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg> Se connecter</button>
+    </form>
+    <p class="demo-info">Démo : admin@kendesafe.cd / admin123</p>
+  </div>
+</div>
+
+
+  <script>
+    window.KS = { csrf: "5d81e40f510593811c8c8c2302da8cb1" };
+  </script>
+  <script src="index.js"></script>
+  
+</body>
+</html>

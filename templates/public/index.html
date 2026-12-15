@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Montez en confiance{% endblock %}
+{% block body_class %}landing{% endblock %}
+
+{% block body %}
+<header class="landing-nav">
+  <a class="brand" href="/"><span class="brand-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo KendeSafe"></span><span class="brand-name">Kende<b>Safe</b></span></a>
+  <div class="liens">
+    <a class="lien-texte" href="{{ url_for('client.inscription', role='chauffeur') }}">Devenir chauffeur</a>
+    <a class="btn btn-secondaire btn-petit" href="{{ url_for('client.connexion') }}">Connexion</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="surtitre">Sécurité des courses · Kinshasa</span>
+    <h1>Montez en <em>confiance.</em><br>Arrivez en sécurité.</h1>
+    <p class="accroche">KendeSafe vérifie le chauffeur avant que vous montiez, enregistre chaque course par QR code et alerte vos proches au moindre problème.</p>
+    <div class="actions">
+      <a class="btn btn-principal btn-grand" href="{{ url_for('client.inscription') }}">Créer mon compte gratuit {{ icon('arrow-right', 18) }}</a>
+      <a class="btn btn-secondaire btn-grand" href="{{ url_for('client.connexion') }}">J'ai déjà un compte</a>
+    </div>
+    <div class="hero-chiffres">
+      <div><strong>2 scans</strong><span>départ et arrivée</span></div>
+      <div><strong>3 proches</strong><span>suivent en direct</span></div>
+      <div><strong>3 s</strong><span>pour lancer un SOS</span></div>
+    </div>
+  </div>
+
+  <div style="position: relative">
+    <div class="telephone">
+      <div class="telephone-ecran">
+        <div class="qr-valide">
+          <span class="pastille">{{ icon('check', 20) }}</span>
+          <div><strong>QR authentique</strong><br><small class="doux">Signé par KendeSafe</small></div>
+        </div>
+        <div class="fiche" style="padding: 8px 0">
+          <span class="avatar avatar-xl" style="width: 84px; height: 84px; font-size: 28px">JM</span>
+          <strong style="font-size: 18px">Jean-Paul M.</strong>
+          <span class="badge badge-ok">{{ icon('shield-check', 14) }} Identité vérifiée</span>
+        </div>
+        <div class="plaque-bloc">
+          <div class="plein"><small>Plaque</small><span class="plaque">1234 AB 01</span></div>
+          <div><small>Véhicule</small><strong>Toyota Ist</strong></div>
+          <div><small>Couleur</small><strong>Bleue</strong></div>
+        </div>
+        <span class="btn btn-principal btn-large">{{ icon('nav', 18) }} Démarrer la course</span>
+      </div>
+    </div>
+    <div class="flottant flottant-1"><span class="pastille">{{ icon('users', 18) }}</span>Maman suit votre trajet</div>
+    <div class="flottant flottant-2"><span class="pastille danger">{{ icon('alert', 18) }}</span>Détour détecté</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-titre">
+    <span class="surtitre">Pourquoi KendeSafe</span>
+    <h2>Une couche de sécurité au-dessus de toutes les applis de transport.</h2>
+  </div>
+  <div class="atouts">
+    <article class="atout"><span class="pastille">{{ icon('qr') }}</span><h3>QR signé anti-fraude</h3><p>Chaque QR est signé par nos serveurs. Un faux autocollant est refusé immédiatement.</p></article>
+    <article class="atout"><span class="pastille">{{ icon('shield-check') }}</span><h3>Chauffeurs vérifiés</h3><p>Photo, permis et véhicule contrôlés par notre équipe avant d'apparaître dans l'appli.</p></article>
+    <article class="atout"><span class="pastille">{{ icon('users') }}</span><h3>Proches en direct</h3><p>Jusqu'à 3 contacts reçoivent un lien pour suivre votre trajet, même sans compte.</p></article>
+    <article class="atout"><span class="pastille danger">{{ icon('route') }}</span><h3>Détection de détour</h3><p>Le véhicule s'éloigne ou s'arrête trop longtemps ? On vous demande si tout va bien.</p></article>
+    <article class="atout"><span class="pastille danger">{{ icon('alert') }}</span><h3>Bouton SOS</h3><p>Appui long de 3 secondes : votre position part à vos proches et au centre de sécurité.</p></article>
+    <article class="atout"><span class="pastille warn">{{ icon('package') }}</span><h3>Objets perdus</h3><p>Chaque course est liée à un chauffeur : retrouvez votre sac en un clic.</p></article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-titre">
+    <span class="surtitre">Le parcours</span>
+    <h2>Quatre gestes, et le trajet est protégé.</h2>
+  </div>
+  <div class="parcours">
+    <div><h3>Vérifier</h3><p>Tapez la plaque : photo, nom et véhicule du chauffeur s'affichent.</p></div>
+    <div><h3>Scanner au départ</h3><p>Le QR du véhicule enregistre l'heure et le lieu de départ.</p></div>
+    <div><h3>Rouler suivi</h3><p>Vos proches voient le trajet. Le SOS reste à portée de pouce.</p></div>
+    <div><h3>Scanner à l'arrivée</h3><p>La course est clôturée, vos proches sont rassurés.</p></div>
+  </div>
+</section>
+
+<section class="bande-cta">
+  <h2>Votre prochaine course mérite d'être sûre.</h2>
+  <div class="actions-cta">
+    <a class="btn btn-grand" href="{{ url_for('client.inscription') }}">Je suis client {{ icon('arrow-right', 18) }}</a>
+    <a class="btn btn-grand btn-contour-nuit" href="{{ url_for('client.inscription', role='chauffeur') }}">{{ icon('car', 18) }} Je suis chauffeur</a>
+  </div>
+</section>
+
+<footer class="pied">
+  <span>© 2026 KendeSafe · Kinshasa · Icônes : <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Uicons by Flaticon</a></span>
+  <span><a href="{{ url_for('client.connexion') }}">Espace client</a><a href="{{ url_for('client.connexion', role='chauffeur') }}">Espace chauffeur</a></span>
+</footer>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Véhicules{% endblock %}
+{% block titre %}Véhicules & QR codes{% endblock %}
+
+{% block content %}
+<div class="barre-outils">
+  <form method="get">
+    <label for="q" class="sr-only">Rechercher</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Plaque, marque, chauffeur…">
+    <button class="btn btn-secondaire" type="submit">{{ icon('search', 18) }}</button>
+  </form>
+  <a class="btn btn-principal" href="{{ url_for('admin.vehicule_form') }}">{{ icon('plus', 18) }} Nouveau véhicule</a>
+</div>
+
+<div class="table-boite">
+  <table class="tableau">
+    <thead><tr><th>Plaque</th><th>Véhicule</th><th>Chauffeur</th><th>Version QR</th><th>État</th><th>QR code</th></tr></thead>
+    <tbody>
+      {% for v in vehicules %}
+      <tr>
+        <td class="principal" data-label="Plaque"><a href="{{ url_for('admin.vehicule_form', vid=v.id) }}"><strong>{{ v.plaque }}</strong></a></td>
+        <td data-label="Véhicule">{{ v.marque }} {{ v.modele }} · {{ v.couleur }}</td>
+        <td data-label="Chauffeur">{{ v.chauffeur_nom or '—' }} {% if v.statut_verification %}{{ v.statut_verification|statut|safe }}{% endif %}</td>
+        <td data-label="Version QR">v{{ v.qr_version }}</td>
+        <td data-label="État">{{ ('actif' if v.actif else 'suspendu')|statut|safe }}</td>
+        <td data-label="QR code">
+          <div class="actions">
+            <a class="btn btn-secondaire btn-petit" href="{{ url_for('admin.vehicule_imprimer', vid=v.id) }}" target="_blank">{{ icon('printer', 16) }} Imprimer</a>
+            <a class="btn btn-secondaire btn-petit" href="{{ url_for('admin.vehicule_qr_png', vid=v.id) }}" download aria-label="Télécharger le QR">{{ icon('download', 16) }}</a>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="vide">Aucun véhicule.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

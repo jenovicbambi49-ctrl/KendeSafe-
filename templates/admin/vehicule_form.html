@@ -1,0 +1,49 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon %}
+{% block title %}{{ v.plaque if v else 'Nouveau véhicule' }}{% endblock %}
+{% block titre %}{{ v.plaque if v else 'Nouveau véhicule' }}{% endblock %}
+
+{% block content %}
+<a class="lien-retour" href="{{ url_for('admin.vehicules') }}">{{ icon('arrow-left', 18) }} Véhicules</a>
+
+<div class="grille-admin large">
+  <form class="carte" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h2 style="margin-bottom: 16px">Informations du véhicule</h2>
+    <div class="form-ligne">
+      <div class="champ"><label for="plaque">Plaque</label><input id="plaque" name="plaque" value="{{ v.plaque if v }}" placeholder="1234 AB 01" required></div>
+      <div class="champ"><label for="chauffeur_id">Chauffeur</label>
+        <select id="chauffeur_id" name="chauffeur_id">
+          <option value="">— Aucun —</option>
+          {% for c in chauffeurs %}<option value="{{ c.id }}" {{ 'selected' if v and v.chauffeur_id == c.id or request.args.get('chauffeur')|int == c.id }}>{{ c.nom }}{{ ' (non vérifié)' if c.statut_verification != 'verifie' }}</option>{% endfor %}
+        </select></div>
+      <div class="champ"><label for="marque">Marque</label><input id="marque" name="marque" value="{{ v.marque if v }}" placeholder="Toyota" required></div>
+      <div class="champ"><label for="modele">Modèle</label><input id="modele" name="modele" value="{{ v.modele if v }}" placeholder="Ist" required></div>
+      <div class="champ"><label for="couleur">Couleur</label><input id="couleur" name="couleur" value="{{ v.couleur if v }}" placeholder="Bleue" required></div>
+      <div class="champ"><span class="label">État</span>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 50px"><input type="checkbox" name="actif" value="1" {{ 'checked' if not v or v.actif }}> Véhicule actif</label></div>
+    </div>
+    <button class="btn btn-principal" type="submit">{{ icon('check', 18) }} Enregistrer</button>
+  </form>
+
+  {% if v %}
+  <div class="pile">
+    <section class="qr-carte">
+      <strong>QR code · version {{ v.qr_version }}</strong>
+      <img src="{{ url_for('admin.vehicule_qr_png', vid=v.id) }}" alt="QR code du véhicule {{ v.plaque }}">
+      <span class="plaque">{{ v.plaque }}</span>
+      <div class="actions" style="justify-content: center">
+        <a class="btn btn-principal btn-petit" href="{{ url_for('admin.vehicule_imprimer', vid=v.id) }}" target="_blank">{{ icon('printer', 16) }} Imprimer l'étiquette</a>
+        <a class="btn btn-secondaire btn-petit" style="color: var(--texte)" href="{{ url_for('admin.vehicule_qr_png', vid=v.id) }}" download>{{ icon('download', 16) }} PNG</a>
+      </div>
+    </section>
+    <form class="carte" method="post" action="{{ url_for('admin.regenerer_qr', vid=v.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <h2 style="margin-bottom: 6px">QR perdu ou copié ?</h2>
+      <p class="doux" style="margin-bottom: 14px">Générez un nouveau QR : l'ancien autocollant sera refusé immédiatement.</p>
+      <button class="btn btn-contour-danger" type="submit" data-confirmer="Révoquer l'ancien QR de {{ v.plaque }} ?">{{ icon('refresh', 18) }} Régénérer le QR</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

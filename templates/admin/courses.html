@@ -1,0 +1,43 @@
+{% extends "admin/layout_admin.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Courses{% endblock %}
+{% block titre %}Courses{% endblock %}
+
+{% block content %}
+<div class="barre-outils">
+  <form method="get">
+    <input type="hidden" name="statut" value="{{ statut }}">
+    <label for="q" class="sr-only">Rechercher</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Client, chauffeur, plaque, lieu…">
+    <button class="btn btn-secondaire" type="submit">{{ icon('search', 18) }}</button>
+  </form>
+  <a class="btn btn-secondaire" href="{{ url_for('admin.courses_csv', statut=statut, q=q) }}">{{ icon('download', 18) }} Exporter (Excel)</a>
+</div>
+<nav class="filtres">
+  {% for val, lab in [('', 'Toutes'), ('en_cours', 'En cours'), ('alerte', 'En alerte'), ('arrivee', 'Arrivées'), ('mi_chemin', 'Mi-chemin')] %}
+  <a class="{{ 'actif' if statut == val }}" href="{{ url_for('admin.courses', statut=val, q=q) }}">{{ lab }}</a>
+  {% endfor %}
+</nav>
+
+<div class="table-boite">
+  <table class="tableau">
+    <thead><tr><th>N°</th><th>Client</th><th>Chauffeur · plaque</th><th>Trajet</th><th>Départ</th><th>Durée</th><th>Note</th><th>Statut</th></tr></thead>
+    <tbody>
+      {% for c in courses %}
+      <tr class="{{ 'ligne-alerte' if c.statut == 'alerte' }}">
+        <td class="principal" data-label="N°"><a href="{{ url_for('admin.course', course_id=c.id) }}">#{{ c.id }}</a></td>
+        <td data-label="Client">{{ c.client_nom }}</td>
+        <td data-label="Chauffeur">{{ c.chauffeur_nom or '—' }} · {{ c.plaque }}</td>
+        <td data-label="Trajet">{{ c.depart_adresse or 'GPS' }} → {{ c.destination_prevue or '—' }}</td>
+        <td data-label="Départ">{{ c.heure_depart|dateheure }}</td>
+        <td data-label="Durée">{{ c|duree }}</td>
+        <td data-label="Note">{{ ('★ ' ~ c.note) if c.note else '—' }}</td>
+        <td data-label="Statut">{{ c.statut|statut|safe }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="vide">Aucune course trouvée.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "layout_app.html" %}
+{% from "macros.html" import icon %}
+{% set onglet = 'contacts' %}
+{% block title %}Contacts de confiance{% endblock %}
+
+{% block content %}
+<div class="page-titre">
+  <div>
+    <h1>Contacts de confiance</h1>
+    <p class="doux">Jusqu'à {{ config.MAX_CONTACTS }} proches reçoivent le lien de suivi et vos alertes.</p>
+  </div>
+</div>
+
+<div class="grille grille-2">
+  <section>
+    {% if contacts %}
+    <ul class="liste">
+      {% for c in contacts %}
+      <li class="element">
+        <span class="avatar" style="background: var(--menthe-pale); color: var(--menthe)">{{ initiales(c.nom) }}</span>
+        <span class="grow"><strong>{{ c.nom }}</strong><small>{{ c.telephone }}</small></span>
+        <form method="post" action="{{ url_for('client.supprimer_contact', contact_id=c.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-secondaire btn-icone" type="submit" aria-label="Retirer {{ c.nom }}">{{ icon('trash', 18) }}</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="carte vide">{{ icon('users', 36) }}<p>Aucun contact pour l'instant.<br>Ajoutez au moins une personne.</p></div>
+    {% endif %}
+  </section>
+
+  {% if contacts|length < config.MAX_CONTACTS %}
+  <form class="carte" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h2 style="margin-bottom: 16px">Ajouter un proche</h2>
+    <div class="champ">
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" placeholder="Ex. : Maman" required>
+    </div>
+    <div class="champ">
+      <label for="telephone">Téléphone</label>
+      <input id="telephone" name="telephone" type="tel" placeholder="Ex. : 0850000000" required>
+    </div>
+    <button class="btn btn-principal btn-large" type="submit">{{ icon('plus', 18) }} Ajouter</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,2400 @@
+/* =========================================================
+   KendeSafe - Feuille de style de l'espace : Client
+   ========================================================= */
+
+/* =========================================================
+   KendeSafe - Feuille de style principale
+   (application client, espace chauffeur, pages publiques)
+
+   Sommaire
+   1.  Variables (couleurs, tailles)
+   2.  Base
+   3.  Titres et textes
+   4.  Boutons
+   5.  Formulaires
+   6.  Cartes et blocs
+   7.  Badges, avatars, étoiles
+   8.  Messages (flash)
+   9.  Mise en page de l'application
+   10. Accueil client
+   11. Fiche chauffeur et plaque
+   12. Scanner QR
+   13. Course en cours (carte, SOS, alerte)
+   14. Fin de course, historique, contacts
+   15. Espace chauffeur
+   16. Page d'accueil publique (landing)
+   17. Connexion / inscription
+   18. Suivi public et pages d'erreur
+   19. Responsive (tablette et ordinateur)
+   ========================================================= */
+
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --nuit: #070E19;          /* fond principal */
+  --surface: #0E1A2B;       /* cartes */
+  --surface-2: #142338;     /* cartes au survol, champs */
+  --surface-3: #1B2E48;
+  --ligne: #22364F;         /* bordures */
+  --texte: #EEF3F8;
+  --texte-doux: #9DB0C4;
+  --texte-faible: #6F849B;
+
+  --menthe: #22E1B0;        /* couleur principale : sécurité */
+  --menthe-fonce: #0FB98E;
+  --menthe-pale: rgba(34, 225, 176, 0.12);
+  --orange: #FF5B2E;        /* SOS, danger */
+  --orange-pale: rgba(255, 91, 46, 0.14);
+  --jaune: #FFB547;
+  --jaune-pale: rgba(255, 181, 71, 0.14);
+  --bleu: #4DA3FF;
+  --bleu-pale: rgba(77, 163, 255, 0.14);
+
+  --rayon: 18px;
+  --rayon-petit: 12px;
+  --ombre: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --police-titre: "Sora", "Inter", system-ui, sans-serif;
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nav-hauteur: 74px;
+}
+
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--nuit);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--menthe);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.ico {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.cache {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+
+/* ---------- 3. Titres et textes ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+p {
+  margin: 0;
+}
+
+.doux {
+  color: var(--texte-doux);
+}
+
+.faible {
+  color: var(--texte-faible);
+  font-size: 13px;
+}
+
+.surtitre {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--menthe);
+}
+
+.page-titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-titre p {
+  margin-top: 4px;
+}
+
+
+/* ---------- 4. Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-family: var(--police);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-principal {
+  background: var(--menthe);
+  color: #04211A;
+}
+
+.btn-principal:hover {
+  background: #4BEBC2;
+}
+
+.btn-secondaire {
+  background: var(--surface-2);
+  border-color: var(--ligne);
+  color: var(--texte);
+}
+
+.btn-secondaire:hover {
+  border-color: var(--texte-faible);
+}
+
+.btn-danger {
+  background: var(--orange);
+  color: #fff;
+}
+
+.btn-contour-danger {
+  background: transparent;
+  border-color: var(--orange);
+  color: #FF8A68;
+}
+
+.btn-blanc {
+  background: #fff;
+  color: var(--nuit);
+}
+
+.btn-large {
+  width: 100%;
+}
+
+.btn-grand {
+  min-height: 58px;
+  font-size: 16px;
+  border-radius: 16px;
+}
+
+.btn-petit {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.btn-icone {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.lien-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texte-doux);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+
+/* ---------- 5. Formulaires ---------- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.champ label,
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-petit);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--menthe);
+  box-shadow: 0 0 0 3px var(--menthe-pale);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  accent-color: var(--menthe);
+}
+
+input[type="file"] {
+  padding: 10px;
+}
+
+.form-ligne {
+  display: grid;
+  gap: 0 14px;
+}
+
+.aide {
+  font-size: 12px;
+  color: var(--texte-faible);
+}
+
+
+/* ---------- 6. Cartes et blocs ---------- */
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: 20px;
+}
+
+.carte + .carte {
+  margin-top: 16px;
+}
+
+.carte-titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.carte-titre a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.infos div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.infos dt {
+  color: var(--texte-doux);
+}
+
+.infos dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.vide {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+.vide .ico {
+  color: var(--texte-faible);
+  margin-bottom: 8px;
+}
+
+
+/* ---------- 7. Badges, avatars, étoiles ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-ok {
+  background: var(--menthe-pale);
+  color: var(--menthe);
+}
+
+.badge-warn {
+  background: var(--jaune-pale);
+  color: var(--jaune);
+}
+
+.badge-danger {
+  background: var(--orange-pale);
+  color: #FF8A68;
+}
+
+.badge-info {
+  background: var(--bleu-pale);
+  color: var(--bleu);
+}
+
+.badge-muted {
+  background: var(--surface-2);
+  color: var(--texte-doux);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--texte);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatar-xl {
+  width: 108px;
+  height: 108px;
+  font-size: 36px;
+  border: 4px solid var(--menthe);
+  box-shadow: 0 0 0 8px var(--menthe-pale);
+}
+
+.etoiles span {
+  color: var(--ligne);
+}
+
+.etoiles .on {
+  color: var(--jaune);
+}
+
+
+/* ---------- 8. Messages (flash) ---------- */
+.flashes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px;
+  margin-bottom: 12px;
+}
+
+.flash {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-petit);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.flash-ok {
+  background: var(--menthe-pale);
+  border: 1px solid rgba(34, 225, 176, 0.35);
+  color: #B6F5E3;
+}
+
+.flash-erreur {
+  background: var(--orange-pale);
+  border: 1px solid rgba(255, 91, 46, 0.4);
+  color: #FFC2B0;
+}
+
+
+/* ---------- 9. Mise en page de l'application ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texte);
+}
+
+.brand-logo {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(53, 224, 177, 0.35);
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-family: var(--police-titre);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-name b {
+  color: var(--menthe);
+}
+
+.app-main {
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-hauteur) + 24px + env(safe-area-inset-bottom));
+}
+
+.app-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(7, 14, 25, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(34, 54, 79, 0.6);
+  margin-bottom: 16px;
+}
+
+.top-user {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Barre d'onglets en bas (téléphone) */
+.app-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: calc(var(--nav-hauteur) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(14, 26, 43, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--ligne);
+}
+
+.app-nav .brand-nav,
+.app-nav .nav-logout {
+  display: none;
+}
+
+.nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 56px;
+  padding: 6px 4px;
+  color: var(--texte-faible);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nav-link.actif {
+  color: var(--menthe);
+}
+
+.nav-scan {
+  width: 62px;
+  height: 62px;
+  margin-top: -30px;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--menthe);
+  color: #04211A;
+  box-shadow: 0 10px 26px rgba(34, 225, 176, 0.35);
+}
+
+.nav-scan span {
+  display: none;
+}
+
+
+/* ---------- 10. Accueil client ---------- */
+.hero-app {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 20px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #10324A 0%, #0E1A2B 60%);
+  border: 1px solid #1F4560;
+}
+
+.hero-app::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 30px solid rgba(34, 225, 176, 0.08);
+}
+
+.hero-app h1 {
+  position: relative;
+  font-size: 26px;
+  margin: 6px 0 18px;
+  max-width: 420px;
+}
+
+.recherche-plaque {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.recherche-plaque input {
+  min-height: 56px;
+  background: #fff;
+  color: var(--nuit);
+  border: none;
+  font-family: var(--police-titre);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recherche-plaque input::placeholder {
+  color: #8A98A8;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.recherche-plaque input.code {
+  text-transform: none;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.recherche-plaque .btn {
+  min-height: 56px;
+}
+
+.hero-app .btn-blanc {
+  position: relative;
+  z-index: 1;
+}
+
+.bandeau-course {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--rayon);
+  background: var(--menthe);
+  color: #04211A;
+  font-weight: 600;
+}
+
+.bandeau-course.alerte {
+  background: var(--orange);
+  color: #fff;
+}
+
+.bandeau-course .grow {
+  flex: 1;
+}
+
+.pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(4, 33, 26, 0.5); }
+  100% { box-shadow: 0 0 0 14px rgba(4, 33, 26, 0); }
+}
+
+.stats-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+
+.stat strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 24px;
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--texte-doux);
+}
+
+.contacts-ligne {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.contact-bulle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--texte-doux);
+}
+
+.contact-bulle .avatar {
+  width: 52px;
+  height: 52px;
+  background: var(--menthe-pale);
+  color: var(--menthe);
+}
+
+.contact-bulle.ajouter .avatar {
+  background: transparent;
+  border: 2px dashed var(--ligne);
+  color: var(--texte-doux);
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.element {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  color: var(--texte);
+}
+
+a.element:hover {
+  border-color: var(--texte-faible);
+}
+
+.element .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.element strong {
+  display: block;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.element small {
+  color: var(--texte-doux);
+  font-size: 13px;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--menthe-pale);
+  color: var(--menthe);
+  flex-shrink: 0;
+}
+
+.pastille.warn {
+  background: var(--jaune-pale);
+  color: var(--jaune);
+}
+
+.pastille.danger {
+  background: var(--orange-pale);
+  color: var(--orange);
+}
+
+.etapes {
+  display: grid;
+  gap: 10px;
+  counter-reset: etape;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapes li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+
+.etapes li::before {
+  counter-increment: etape;
+  content: counter(etape);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--menthe);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+
+/* ---------- 11. Fiche chauffeur et plaque ---------- */
+.fiche {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fiche h1 {
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.fiche .badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.plaque-bloc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--nuit);
+}
+
+.plaque-bloc .plein {
+  grid-column: span 2;
+}
+
+.plaque-bloc small {
+  display: block;
+  font-size: 12px;
+  color: #5B6B7C;
+}
+
+.plaque-bloc strong {
+  font-size: 17px;
+}
+
+.plaque {
+  display: inline-block;
+  font-family: var(--police-titre);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border: 3px solid var(--nuit);
+  border-radius: 10px;
+}
+
+.pastille-couleur {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+.verifier-liste {
+  padding: 16px;
+  border-radius: var(--rayon);
+  background: var(--jaune-pale);
+  border: 1px solid rgba(255, 181, 71, 0.35);
+  color: #FFD9A0;
+  font-size: 14px;
+}
+
+.verifier-liste strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.qr-valide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--rayon);
+  background: var(--menthe-pale);
+  border: 1px solid rgba(34, 225, 176, 0.45);
+}
+
+.qr-valide .pastille {
+  background: var(--menthe);
+  color: #04211A;
+  border-radius: 50%;
+}
+
+.danger-bloc {
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #3A1408, #1A0E10);
+  border: 1px solid rgba(255, 91, 46, 0.45);
+}
+
+.danger-bloc .pastille {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+}
+
+.danger-bloc h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+
+/* ---------- 12. Scanner QR ---------- */
+.scanner-zone {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #050A12;
+  border: 1px solid var(--ligne);
+}
+
+#lecteur-qr {
+  width: 100%;
+  height: 100%;
+}
+
+#lecteur-qr video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.scanner-cadre {
+  position: absolute;
+  inset: 14%;
+  pointer-events: none;
+  border-radius: 22px;
+  box-shadow: 0 0 0 999px rgba(5, 10, 18, 0.45);
+}
+
+.scanner-cadre::before,
+.scanner-cadre::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--menthe);
+  box-shadow: 0 0 14px var(--menthe);
+  animation: balayage 2.2s ease-in-out infinite;
+}
+
+.scanner-cadre::after {
+  display: none;
+}
+
+@keyframes balayage {
+  0% { top: 8%; }
+  50% { top: 90%; }
+  100% { top: 8%; }
+}
+
+.coin {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: 5px solid var(--menthe);
+}
+
+.coin.hg { left: 0; top: 0; border-right: none; border-bottom: none; border-top-left-radius: 22px; }
+.coin.hd { right: 0; top: 0; border-left: none; border-bottom: none; border-top-right-radius: 22px; }
+.coin.bg { left: 0; bottom: 0; border-right: none; border-top: none; border-bottom-left-radius: 22px; }
+.coin.bd { right: 0; bottom: 0; border-left: none; border-top: none; border-bottom-right-radius: 22px; }
+
+.scanner-message {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 32px;
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+.separateur {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--texte-faible);
+  font-size: 13px;
+  margin: 20px 0;
+}
+
+.separateur::before,
+.separateur::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ligne);
+}
+
+
+/* ---------- 13. Course en cours ---------- */
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.carte-map {
+  position: relative;
+  height: 46vh;
+  min-height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--ligne);
+  background: #0B1626;
+}
+
+.carte-map .map {
+  width: 100%;
+  height: 100%;
+}
+
+.map-chips {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 500;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(7, 14, 25, 0.88);
+  border: 1px solid var(--ligne);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip .point {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--menthe);
+}
+
+.code-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px dashed var(--texte-faible);
+}
+
+.code-confirmation strong {
+  font-family: var(--police-titre);
+  font-size: 30px;
+  letter-spacing: 0.3em;
+  color: var(--menthe);
+}
+
+.btn-sos {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 66px;
+  border: none;
+  border-radius: 18px;
+  background: var(--orange);
+  color: #fff;
+  font-family: var(--police-titre);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 12px 30px rgba(255, 91, 46, 0.35);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.btn-sos .remplissage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.btn-sos span {
+  position: relative;
+}
+
+.btn-sos.envoye {
+  background: #B3300F;
+}
+
+/* Fenêtre "Tout va bien ?" */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 7, 13, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.modal-boite {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 22px 22px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  text-align: center;
+  box-shadow: var(--ombre);
+}
+
+.modal-boite .pastille {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.modal-boite h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.compte-rebours {
+  font-family: var(--police-titre);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--orange);
+  margin: 10px 0 16px;
+}
+
+.modal-boite .btn + .btn {
+  margin-top: 10px;
+}
+
+/* Marqueurs de la carte Leaflet */
+.marqueur {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.marqueur-voiture {
+  background: var(--menthe);
+  box-shadow: 0 0 0 10px rgba(34, 225, 176, 0.25);
+}
+
+.marqueur-depart {
+  background: var(--nuit);
+}
+
+.marqueur-arrivee {
+  background: var(--orange);
+}
+
+.map.leaflet-container {
+  background: #0B1626;
+  font-family: var(--police);
+}
+
+
+/* ---------- 14. Fin de course, historique, contacts ---------- */
+.succes-rond {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--menthe);
+  color: #04211A;
+  box-shadow: 0 0 0 12px var(--menthe-pale);
+  margin-bottom: 18px;
+}
+
+.notation {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: 6px;
+}
+
+.notation input {
+  position: absolute;
+  opacity: 0;
+}
+
+.notation label {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ligne);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.notation input:checked ~ label,
+.notation label:hover,
+.notation label:hover ~ label {
+  color: var(--jaune);
+}
+
+.notation input:focus-visible + label {
+  outline: 2px solid var(--menthe);
+  border-radius: 6px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tag input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tag span {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--ligne);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.tag input:checked + span {
+  background: var(--menthe-pale);
+  border-color: var(--menthe);
+  color: var(--menthe);
+}
+
+.filtres {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+
+.filtres a {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  color: var(--texte-doux);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filtres a.actif {
+  background: var(--menthe);
+  border-color: var(--menthe);
+  color: #04211A;
+}
+
+.recu-entete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.carte-map.petite {
+  height: 260px;
+  min-height: 0;
+}
+
+
+/* ---------- 15. Espace chauffeur ---------- */
+.qr-carte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--nuit);
+  text-align: center;
+}
+
+.qr-carte img {
+  width: 220px;
+  height: 220px;
+  image-rendering: pixelated;
+}
+
+.qr-carte .plaque {
+  font-size: 26px;
+}
+
+.statut-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--menthe-pale);
+  color: var(--menthe);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* ---------- 16. Page d'accueil publique ---------- */
+.landing {
+  overflow-x: hidden;
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+.landing-nav .liens {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-nav .lien-texte {
+  display: none;
+  color: var(--texte-doux);
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 20px 56px;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: 70vw;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 225, 176, 0.16), rgba(34, 225, 176, 0) 60%);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 9vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 14px 0 18px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--menthe);
+}
+
+.hero .accroche {
+  font-size: 18px;
+  color: var(--texte-doux);
+  max-width: 540px;
+  margin-bottom: 28px;
+}
+
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-chiffres {
+  display: flex;
+  gap: 28px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-chiffres strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 26px;
+}
+
+.hero-chiffres span {
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+
+/* Téléphone dessiné en CSS dans le hero */
+.telephone {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 44px;
+  background: #02060C;
+  border: 2px solid #2A3E58;
+  box-shadow: var(--ombre), 0 0 80px rgba(34, 225, 176, 0.12);
+}
+
+.telephone-ecran {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 14px;
+  border-radius: 32px;
+  background: var(--nuit);
+  min-height: 540px;
+}
+
+.telephone .plaque-bloc {
+  padding: 14px;
+}
+
+.telephone .plaque {
+  font-size: 24px;
+}
+
+.flottant {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  box-shadow: var(--ombre);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flottant-1 {
+  left: 0;
+  top: 120px;
+}
+
+.flottant-2 {
+  right: 0;
+  bottom: 110px;
+}
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+
+.section-titre {
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+
+.section-titre h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-top: 10px;
+}
+
+.atouts {
+  display: grid;
+  gap: 14px;
+}
+
+.atout {
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+
+.atout .pastille {
+  margin-bottom: 14px;
+}
+
+.atout h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.atout p {
+  color: var(--texte-doux);
+  font-size: 15px;
+}
+
+.parcours {
+  display: grid;
+  gap: 14px;
+  counter-reset: parcours;
+}
+
+.parcours div {
+  position: relative;
+  padding: 22px 22px 22px 74px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+
+.parcours div::before {
+  counter-increment: parcours;
+  content: counter(parcours);
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--menthe);
+  color: #04211A;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parcours p {
+  color: var(--texte-doux);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.bande-cta {
+  margin: 0 20px 56px;
+  padding: 40px 24px;
+  border-radius: 28px;
+  background: var(--menthe);
+  color: #04211A;
+  text-align: center;
+}
+
+.bande-cta h2 {
+  font-size: clamp(26px, 5vw, 40px);
+  margin-bottom: 18px;
+}
+
+.bande-cta .btn {
+  background: var(--nuit);
+  color: #fff;
+}
+
+.pied {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--ligne);
+  color: var(--texte-faible);
+  font-size: 14px;
+}
+
+.pied a {
+  color: var(--texte-doux);
+  margin-right: 16px;
+}
+
+
+/* ---------- 17. Connexion / inscription ---------- */
+.auth {
+  min-height: 100vh;
+  display: grid;
+}
+
+.auth-visuel {
+  display: none;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.auth-form .brand {
+  margin-bottom: 36px;
+}
+
+.auth-form h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.auth-form > p {
+  color: var(--texte-doux);
+  margin-bottom: 28px;
+}
+
+.auth-bas {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+.demo-info {
+  margin-top: 24px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
+  border: 1px dashed var(--ligne);
+  color: var(--texte-faible);
+  font-size: 13px;
+}
+
+
+/* ---------- 18. Suivi public et erreurs ---------- */
+.suivi {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.erreur-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.erreur-page strong {
+  font-family: var(--police-titre);
+  font-size: 80px;
+  color: var(--menthe);
+}
+
+
+/* ---------- 19. Responsive ---------- */
+
+/* Tablette (768 px et plus) */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  .app-content {
+    padding: 0 28px;
+  }
+
+  .flashes {
+    padding: 0 28px;
+  }
+
+  .app-top {
+    padding: 16px 28px;
+  }
+
+  .form-ligne {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grille-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-app {
+    padding: 36px;
+  }
+
+  .hero-app h1 {
+    font-size: 34px;
+  }
+
+  .atouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parcours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing-nav .lien-texte {
+    display: inline-block;
+  }
+
+  .bande-cta {
+    margin: 0 auto 72px;
+    max-width: 1140px;
+    padding: 56px 32px;
+  }
+}
+
+/* Ordinateur (1024 px et plus) : menu à gauche */
+@media (min-width: 1024px) {
+  .app-nav {
+    top: 0;
+    right: auto;
+    width: 250px;
+    height: 100vh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 24px 16px;
+    border-top: none;
+    border-right: 1px solid var(--ligne);
+  }
+
+  .app-nav .brand-nav {
+    order: -2;
+    display: inline-flex;
+    margin: 0 8px 28px;
+  }
+
+  .nav-link {
+    flex-direction: row;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .nav-link:hover {
+    background: var(--surface-2);
+    color: var(--texte);
+  }
+
+  .nav-link.actif {
+    background: var(--menthe-pale);
+  }
+
+  .nav-scan {
+    order: -1;
+    width: auto;
+    height: auto;
+    margin: 0 0 18px;
+    border-radius: 14px;
+    color: #04211A;
+  }
+
+  .nav-scan:hover {
+    background: #4BEBC2;
+    color: #04211A;
+  }
+
+  .nav-scan span {
+    display: inline;
+  }
+
+  .app-nav .nav-logout {
+    display: flex;
+    margin-top: auto;
+  }
+
+  .app-main {
+    margin-left: 250px;
+    padding-bottom: 48px;
+  }
+
+  .app-top .brand {
+    visibility: hidden;
+  }
+
+  .grille-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .accueil-grille {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .course-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+    align-items: start;
+  }
+
+  .carte-map {
+    height: calc(100vh - 140px);
+    position: sticky;
+    top: 90px;
+  }
+
+  .fiche-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .flottant-1 {
+    left: -10px;
+  }
+
+  .flottant-2 {
+    right: -10px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    padding: 56px 20px 88px;
+  }
+
+  .atouts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .parcours {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .auth {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .auth-visuel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 56px;
+    background: linear-gradient(160deg, #0F3B48 0%, #0A1422 70%);
+    border-right: 1px solid var(--ligne);
+  }
+
+  .auth-visuel h2 {
+    font-size: 44px;
+    font-weight: 800;
+    max-width: 460px;
+  }
+
+  .auth-visuel p {
+    color: var(--texte-doux);
+    max-width: 420px;
+    font-size: 17px;
+  }
+}
+
+/* Petits téléphones (moins de 360 px) */
+@media (max-width: 359px) {
+  .nav-link {
+    min-width: 48px;
+    font-size: 10px;
+  }
+
+  .plaque {
+    font-size: 26px;
+  }
+
+  .stats-mini {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mouvements réduits (accessibilité) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- Message temporaire (toast) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 16px;
+  z-index: 2000;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  transform: translateX(-50%);
+  box-shadow: var(--ombre);
+  background: var(--surface);
+}
+
+
+/* =========================================================
+   20. Entrée commune client / chauffeur
+   ========================================================= */
+
+/* Sélecteur "Je suis client / Je suis chauffeur" */
+.onglets-role {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 28px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+
+.onglets-role a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 12px;
+  color: var(--texte-doux);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.onglets-role a.actif {
+  background: var(--menthe);
+  color: #04211A;
+}
+
+.auth-form-large {
+  max-width: 560px;
+}
+
+.auth-visuel.visuel-chauffeur {
+  background: linear-gradient(160deg, #3B2A0C 0%, #0A1422 70%);
+}
+
+.etapes-visuel li {
+  color: var(--texte);
+  font-size: 16px;
+}
+
+.form-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 16px;
+  font-size: 18px;
+}
+
+/* Champ mot de passe : l'œil est placé DANS le champ, à droite */
+.mdp-zone {
+  position: relative;
+}
+
+.mdp-zone input {
+  padding-right: 54px;
+}
+
+.voir-mdp {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.voir-mdp:hover,
+.voir-mdp:focus-visible {
+  color: var(--menthe);
+}
+
+.voir-mdp i {
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+}
+
+/* Photo de profil comme sur Facebook : un rond + un bouton appareil photo */
+.champ-photo {
+  align-items: center;
+  text-align: center;
+}
+
+.photo-profil {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+
+.photo-rond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-3);
+  color: var(--texte-faible);
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--ligne);
+}
+
+.photo-rond img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.champ .photo-bouton {
+  position: absolute;
+  right: 2px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--menthe);
+  color: #04211A;
+  border: 3px solid var(--nuit);
+  cursor: pointer;
+}
+
+.photo-bouton:hover {
+  background: #4BEBC2;
+}
+
+.photo-legende {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.photo-legende small {
+  color: var(--texte-faible);
+}
+
+.photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.obligatoire {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--orange-pale);
+  color: #FF8A68;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.avatar-sm {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.top-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texte-doux);
+}
+
+.cache-mobile {
+  display: none;
+}
+
+/* Chauffeur en attente de validation */
+.attente {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.attente-carte {
+  text-align: center;
+}
+
+.attente-carte h1 {
+  margin: 14px 0 8px;
+}
+
+.sablier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--jaune-pale);
+  color: var(--jaune);
+}
+
+.motif-refus {
+  margin: 16px 0 20px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-petit);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.suivi-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suivi-dossier li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  color: var(--texte-faible);
+}
+
+.suivi-dossier strong {
+  display: block;
+}
+
+.suivi-dossier .puce {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.suivi-dossier .fait {
+  color: var(--texte);
+}
+
+.suivi-dossier .fait .puce {
+  background: var(--menthe);
+  color: #04211A;
+}
+
+.suivi-dossier .en-cours {
+  color: var(--texte);
+}
+
+.suivi-dossier .en-cours .puce {
+  background: var(--jaune-pale);
+  color: var(--jaune);
+}
+
+.suivi-dossier .bloque .puce {
+  background: var(--orange-pale);
+  color: var(--orange);
+}
+
+/* Bande de fin de la page d'accueil : deux boutons */
+.actions-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.bande-cta .btn-contour-nuit {
+  background: transparent;
+  border-color: var(--nuit);
+  color: var(--nuit);
+}
+
+
+/* =========================================================
+   21. Destination et itinéraire (géolocalisation)
+   ========================================================= */
+.destination-zone {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 50;
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: var(--rayon-petit);
+  background: var(--surface-2);
+  border: 1px solid var(--ligne);
+  box-shadow: var(--ombre);
+}
+
+.suggestions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.suggestions li:hover,
+.suggestions li.actif {
+  background: var(--surface-3);
+}
+
+.suggestions small {
+  display: block;
+  color: var(--texte-faible);
+}
+
+.suggestions .titre-liste {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-faible);
+  cursor: default;
+}
+
+.lien-carte {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--menthe);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.itineraire-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-petit);
+  background: var(--menthe-pale);
+  border: 1px solid rgba(34, 225, 176, 0.35);
+  font-size: 14px;
+}
+
+.mini-carte {
+  height: 320px;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  margin: 12px 0;
+  border: 1px solid var(--ligne);
+}
+
+.modal-boite.large {
+  max-width: 560px;
+  text-align: left;
+}
+
+
+@media (min-width: 768px) {
+  .cache-mobile {
+    display: inline;
+  }
+}
+
+.map-chips-bas {
+  top: auto;
+  bottom: 12px;
+  justify-content: flex-start;
+}

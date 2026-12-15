@@ -1,0 +1,8 @@
+{# Sélecteur en haut de l'écran : client ou chauffeur (même entrée pour les deux) #}
+{% from "macros.html" import icon %}
+<nav class="onglets-role" aria-label="Type de compte">
+  <a class="{{ 'actif' if role == 'client' }}" href="{{ url_for(page, role='client', suivant=request.args.get('suivant', '')) }}"
+     {% if role == 'client' %}aria-current="page"{% endif %}>{{ icon('user', 18) }} Je suis client</a>
+  <a class="{{ 'actif' if role == 'chauffeur' }}" href="{{ url_for(page, role='chauffeur') }}"
+     {% if role == 'chauffeur' %}aria-current="page"{% endif %}>{{ icon('car', 18) }} Je suis chauffeur</a>
+</nav>
